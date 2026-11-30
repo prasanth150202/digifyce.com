@@ -437,6 +437,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                                 $url = $appUrl . '/' . ltrim($url, '/');
                             }
                         }
+                        // Menu entries saved with ".php" would otherwise go through a redirect.
+                        if (!$isAnchor && (!$isExternal || strpos($url, $appUrl . '/') === 0)) {
+                            $url = preg_replace('#\.php(?=$|[?\#])#i', '', $url);
+                        }
                         return [$url, $isExternal];
                     };
 
@@ -476,7 +480,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                         }
                     } catch (Exception $e) {
                         // Fallback to hardcoded menu
-                        echo '<a class="hover:text-white transition-colors" href="' . $appUrl . '/service.php">Services</a>';
+                        echo '<a class="hover:text-white transition-colors" href="' . $appUrl . '/service">Services</a>';
                         echo '<a class="hover:text-white transition-colors" href="#methodology">Methodology</a>';
                         echo '<a class="hover:text-white transition-colors" href="#work">Work</a>';
                     }
@@ -520,7 +524,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                             }
                         }
                     } catch (Exception $e) {
-                        echo '<a class="hover:text-white transition-colors" href="' . $appUrl . '/service.php">Services</a>';
+                        echo '<a class="hover:text-white transition-colors" href="' . $appUrl . '/service">Services</a>';
                         echo '<a class="hover:text-white transition-colors" href="#methodology">Methodology</a>';
                         echo '<a class="hover:text-white transition-colors" href="#work">Work</a>';
                     }

@@ -86,7 +86,7 @@ if ($homeCtaHref !== '') {
             </div>
             <!-- Right Column: Service Selection Form -->
             <div class="lg:w-[44%] w-full max-w-3xl lg:mt-0 mt-10 sm:mt-12">
-                <form action="leadform.php" method="GET"
+                <form action="leadform" method="GET"
                     class="backdrop-blur-md bg-white/5 border border-white/10 rounded-2xl p-6 sm:p-4 shadow-[0_24px_80px_rgba(0,0,0,0.4)]">
                     <h3
                         class="text-xl sm:text-2xl mb-6 font-bold text-white text-left tracking-tight border-b border-white/5 pb-4">
@@ -2326,7 +2326,7 @@ if ($homeCtaHref !== '') {
                     card.addEventListener('click', function (e) {
                         // Only redirect if clicking on the card itself, not on filtered-out cards
                         if (!this.classList.contains('filtered-out')) {
-                            window.location.href = 'leadform.php';
+                            window.location.href = 'leadform';
                         }
                     });
                 });
@@ -2405,7 +2405,7 @@ if ($homeCtaHref !== '') {
                 cards.forEach(card => {
                     card.addEventListener('click', function (e) {
                         if (!this.classList.contains('filtered-out')) {
-                            window.location.href = 'leadform.php';
+                            window.location.href = 'leadform';
                         }
                     });
                 });

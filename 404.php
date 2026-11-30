@@ -10,10 +10,10 @@ include __DIR__ . '/app/views/header.php';
 		<p class="mt-4 text-slate-500 text-base sm:text-lg">The page you’re looking for doesn’t exist or was moved.</p>
 
 		<div class="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
-			<a href="/digifyce2" class="bg-white text-[var(--navy-black)] px-8 py-3 font-bold uppercase tracking-widest text-xs hover:bg-[var(--electric-blue)] hover:text-white transition-all">
+			<a href="<?= htmlspecialchars($appUrl) ?>/" class="bg-white text-[var(--navy-black)] px-8 py-3 font-bold uppercase tracking-widest text-xs hover:bg-[var(--electric-blue)] hover:text-white transition-all">
 				Back to Home
 			</a>
-			<a href="/digifyce2/leadform.php" class="border border-white/20 text-white px-8 py-3 font-bold uppercase tracking-widest text-xs hover:border-[var(--electric-blue)] hover:text-[var(--electric-blue)] transition-all">
+			<a href="<?= htmlspecialchars($appUrl) ?>/leadform" class="border border-white/20 text-white px-8 py-3 font-bold uppercase tracking-widest text-xs hover:border-[var(--electric-blue)] hover:text-[var(--electric-blue)] transition-all">
 				Contact Us
 			</a>
 		</div>
