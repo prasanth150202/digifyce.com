@@ -348,84 +348,12 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             text-transform: uppercase !important;
         }
     </style>
-    <style>
-       /* Preloader Wrapper */
-#preloader {
-    position: fixed;
-    inset: 0;
-    z-index: 99999;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: opacity 0.6s ease;
-}
-
-/* Blur Background */
-.preloader-overlay {
-    position: absolute;
-    inset: 0;
-    background: rgba(5, 7, 10, 0.6);
-    backdrop-filter: blur(12px);.
-    -webkit-backdrop-filter: blur(12px);
-}
-
-/* Loader */
-.loader {
-    position: relative;
-    width: 120px;
-    height: 90px;
-    z-index: 2;
-}
-
-.loader:before {
-    content: "";
-    position: absolute;
-    bottom: 0px;
-    left: 45px;
-    height: 30px;
-    width: 30px;
-    border-radius: 50%;
-    background: #0066ff; /* electric blue */
-    animation: loading-bounce 0.5s ease-in-out infinite alternate;
-}
-
-@keyframes loading-bounce {
-    0% { transform: scale(1, 0.7); }
-    40% { transform: scale(0.8, 1.2); }
-    60% { transform: scale(1, 1); }
-    100% { bottom: 60px; }
-}
-
-#preloader.hide {
-    opacity: 0;
-    pointer-events: none;
-}
-    </style>
 </head>
 <body class="<?= htmlspecialchars($bodyClass) ?>">
     <!-- Google Tag Manager (noscript) -->
 <?php if (!$isTestHost): ?><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TDJJXH8X"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript><?php endif; ?>
 <!-- End Google Tag Manager (noscript) -->
-    <!-- Common Preloader -->
-    <div id="preloader">
-    <div class="preloader-overlay"></div>
-    <div class="loader"></div>
-</div>
-    <script>
-        // Hide preloader when page is fully loaded
-        window.addEventListener('load', function() {
-            setTimeout(function() {
-                var preloader = document.getElementById('preloader');
-                if (preloader) {
-                    preloader.classList.add('hide');
-                    setTimeout(function() {
-                        preloader.style.display = 'none';
-                    }, 600);
-                }
-            }, 200); // slight delay for smoothness
-        });
-    </script>
     <nav class="fixed top-0 left-0 right-0 z-50 main-nav-uppercase" style="background: rgba(5, 7, 10, 0.6); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid rgba(255, 255, 255, 0.08);">
         <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 h-20 sm:h-24 flex items-center justify-between">
             <a class="flex items-center gap-2" href="<?= htmlspecialchars($appUrl) ?>">
