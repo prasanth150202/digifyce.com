@@ -22,6 +22,7 @@ if (!preg_match('/\.pdf$/i', $downloadName)) {
 while (ob_get_level()) { ob_end_clean(); }
 
 header('Content-Type: application/pdf');
+header('X-Robots-Tag: noindex');
 header('Content-Disposition: attachment; filename="' . str_replace('"', '', $downloadName) . '"');
 header('Content-Length: ' . filesize($filepath));
 header('Cache-Control: private, max-age=86400');

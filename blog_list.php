@@ -29,6 +29,23 @@ if (!empty($_GET['slug'])) {
     exit;
 }
 
+$requestPath = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
+
+// /page/1 duplicates the first listing page
+if (preg_match('#/blog_list(?:/(?:category|tag)/[^/]+)?/page/1/?$#', $requestPath)) {
+    $firstPage = $appUrl . '/blog_list';
+    if (!empty($_GET['category'])) {
+        $firstPage .= '/category/' . rawurlencode($_GET['category']);
+    } elseif (!empty($_GET['tag'])) {
+        $firstPage .= '/tag/' . rawurlencode($_GET['tag']);
+    }
+    if (!empty($_GET['sort'])) {
+        $firstPage .= '?sort=' . rawurlencode($_GET['sort']);
+    }
+    header('Location: ' . $firstPage, true, 301);
+    exit;
+}
+
 // Redirect old ?-style URLs to clean path-based URLs
 $requestPath = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
 if (!preg_match('#/blog_list/(category|tag|page)/#', $requestPath)) {
@@ -135,6 +152,19 @@ if (!empty($_GET['tag'])) {
 }
 $totalBlogs = $countStmt->fetch(PDO::FETCH_ASSOC)['total'];
 $totalPages = ceil($totalBlogs / $perPage);
+
+// Unknown category or tag, or a page past the end, is a real 404 (search results are exempt).
+if (empty($_GET['q'])) {
+    $knownSlug = static function (string $wanted, array $rows): bool {
+        return in_array(strtolower($wanted), array_map('strtolower', array_column($rows, 'slug')), true);
+    };
+    if ((!empty($_GET['category']) && !$knownSlug((string) $_GET['category'], $categories))
+        || (!empty($_GET['tag']) && !$knownSlug((string) $_GET['tag'], $tags))
+        || $page > max(1, $totalPages)) {
+        include __DIR__ . '/404.php';
+        exit;
+    }
+}
 
 // Format dates (fall back to created_at when published_at wasn't set)
 foreach ($blogs as &$blog) {

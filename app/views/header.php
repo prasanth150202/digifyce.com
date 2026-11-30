@@ -92,7 +92,11 @@ if ($navCtaHref !== '') {
         $canonicalUrl = $protocol . "://" . $domain . $path;
     }
     ?>
+    <?php if (!empty($notFoundPage)): ?>
+    <meta name="robots" content="noindex"/>
+    <?php else: ?>
     <link rel="canonical" href="<?= htmlspecialchars($canonicalUrl) ?>" />
+    <?php endif; ?>
     <meta name="keywords" content="web design, development, digital marketing agency in coimbatore, digifyce"/>
     <meta property="og:title" content="<?= htmlspecialchars($pageTitle) ?>"/>
     <meta property="og:description" content="<?= htmlspecialchars($pageDescription) ?>"/>

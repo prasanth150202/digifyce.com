@@ -1,5 +1,10 @@
 <?php
 http_response_code(404);
+$pageTitle = 'Page Not Found | Digifyce';
+$pageDescription = 'The page you are looking for does not exist or has moved.';
+$bodyClass = '';
+$extraHead = '';
+$notFoundPage = true;
 include __DIR__ . '/app/views/header.php';
 ?>
 
