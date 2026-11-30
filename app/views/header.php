@@ -148,6 +148,14 @@ if ($navCtaHref !== '') {
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
     <?php endif; ?>
+    <?php
+    // Local and tunnel hosts must not send analytics data.
+    $requestHost = strtolower((string) preg_replace('/:\d+$/', '', $_SERVER['HTTP_HOST'] ?? ''));
+    $isTestHost = (bool) preg_match('/^(localhost|127\.0\.0\.1|\[::1\])$|\.(localhost|test|ngrok\.io|ngrok\.app|ngrok\.dev|ngrok-free\.app|ngrok-free\.dev)$/', $requestHost);
+    ?>
+    <?php if ($isTestHost): ?>
+    <script>window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);}</script>
+    <?php else: ?>
     <script type="text/javascript">     (function(c,l,a,r,i,t,y){         c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};         t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;         y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);     })(window, document, "clarity", "script", "w58ca53ero"); </script>
     <!-- Google tag (gtag.js) --> <script async src="https://www.googletagmanager.com/gtag/js?id=G-2D5QYRRXZG"></script> <script>   window.dataLayer = window.dataLayer || [];   function gtag(){dataLayer.push(arguments);}   gtag('js', new Date());   gtag('config', 'G-2D5QYRRXZG'); </script>
     <!-- Google Tag Manager -->
@@ -157,6 +165,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
 })(window,document,'script','dataLayer','GTM-TDJJXH8X');</script>
 <!-- End Google Tag Manager -->
+    <?php endif; ?>
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'"/>
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" media="print" onload="this.media='all'"/>
     <noscript>
@@ -395,8 +404,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 </head>
 <body class="<?= htmlspecialchars($bodyClass) ?>">
     <!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TDJJXH8X"
-height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<?php if (!$isTestHost): ?><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TDJJXH8X"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript><?php endif; ?>
 <!-- End Google Tag Manager (noscript) -->
     <!-- Common Preloader -->
     <div id="preloader">
