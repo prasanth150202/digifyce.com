@@ -825,7 +825,8 @@ include __DIR__ . '/app/views/header.php';
                 p.variants.forEach(function (v, vi) {
                     var c = calc(p, v);
                     variants.push({
-                        name: fullName(p, pi, v, vi), mfg: num(v.mfg), pack: num(v.pack), ship: num(v.ship),
+                        name: fullName(p, pi, v, vi), product: pname(p, pi), variant: vname(p, v, vi),
+                        mfg: num(v.mfg), pack: num(v.pack), ship: num(v.ship),
                         extras: p.extras.map(function (x) { return { name: x.name, value: extraValue(v, x) }; }),
                         base: Math.round(c.base), selling_price: c.sp, compare_at: c.comp,
                         gst: c.tax, breakeven_roas: isFinite(c.beRoas) ? c.beRoas.toFixed(2) + 'x' : '—'

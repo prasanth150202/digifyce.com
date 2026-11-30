@@ -21,6 +21,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 }
 
 require_once __DIR__ . '/../../config/database.php';
+require_once __DIR__ . '/../utilities/PricingSheet.php';
 
 function pc_fail($code, $message) {
     http_response_code($code);
@@ -101,6 +102,7 @@ $lines = [
 ];
 // One entry per product variant, named "Product · Variant".
 $variants = is_array($data['variants'] ?? null) ? array_slice($data['variants'], 0, 100) : [];
+$sheetRows = []; // one row per product / variant for the Google Sheet (see bottom of file)
 foreach ($variants as $v) {
     if (!is_array($v)) continue;
     $costs = [
@@ -108,10 +110,25 @@ foreach ($variants as $v) {
         'Pack ' . pc_money($v['pack'] ?? 0),
         'Shipping ' . pc_money($v['ship'] ?? 0),
     ];
+    $extraParts = [];
     foreach (array_slice(is_array($v['extras'] ?? null) ? $v['extras'] : [], 0, 10) as $x) {
         if (!is_array($x)) continue;
-        $costs[] = pc_text($x['name'] ?? '', 40) . ' ' . pc_text($x['value'] ?? '', 20);
+        $extraParts[] = pc_text($x['name'] ?? '', 40) . ' ' . pc_text($x['value'] ?? '', 20);
     }
+    $costs = array_merge($costs, $extraParts);
+    $sheetRows[] = [
+        'product'        => pc_text($v['product'] ?? ($v['name'] ?? ''), 120),
+        'variant'        => pc_text($v['variant'] ?? '', 120),
+        'manufacturing'  => round((float)($v['mfg'] ?? 0), 2),
+        'packaging'      => round((float)($v['pack'] ?? 0), 2),
+        'shipping'       => round((float)($v['ship'] ?? 0), 2),
+        'other_costs'    => implode('; ', $extraParts),
+        'cost_per_unit'  => round((float)($v['base'] ?? 0), 2),
+        'gst'            => (float)($v['gst'] ?? 0),
+        'selling_price'  => round((float)($v['selling_price'] ?? 0)),
+        'compare_at'     => round((float)($v['compare_at'] ?? 0)),
+        'breakeven_roas' => pc_text($v['breakeven_roas'] ?? '', 12),
+    ];
     $lines[] = '';
     $lines[] = '• ' . pc_text($v['name'] ?? '', 160);
     $lines[] = '  Costs: ' . implode(', ', $costs) . ' (base ' . pc_money($v['base'] ?? 0) . ')';
@@ -200,5 +217,22 @@ if ($crmSkipped) {
     error_log("CRM webhook sent from pricing_calculator_lead.php (lead $leadId): HTTP $httpCode - Response: "
         . substr((string) $response, 0, 500) . ($curlError ? " - cURL Error: $curlError" : ''));
 }
+
+// Copy every lead (including ₹50,000 ones) to the team's Google Sheet, with all details.
+// The sheet's URL and password are saved in Admin → Pricing Calculator Sheet (not in
+// the code); see app/utilities/PricingSheet.php. A failure is only logged; the visitor
+// still gets their prices and admin / CRM are unaffected.
+PricingSheet::send($pdo, [
+    'submitted_at' => date('Y-m-d H:i:s'),
+    'lead_id'      => $leadId,
+    'full_name'    => $fullName,
+    'phone'        => $phone,
+    'email'        => $email,
+    'industry'     => $industryOptions[$industry],
+    'budget'       => $budget ? $budgetOptions[$budget] : 'Not given',
+    'sent_to_crm'  => $crmSkipped ? 'No (₹50,000 budget)' : 'Yes',
+    'products'     => $product,
+    'rows'         => $sheetRows,
+]);
 
 echo json_encode(['success' => true]);

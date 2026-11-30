@@ -492,6 +492,14 @@ if (!isset($permissionManager) && isset($_SESSION['user_id'])) {
                             <i class="fas fa-sliders-h"></i> Site Settings
                         </a>
                     </li>
+                    <?php if ($permissionManager->hasPermission('settings.edit')): ?>
+                    <li class="nav-item">
+                        <a class="nav-link<?= in_array(basename($_SERVER['PHP_SELF']), ['pricing_sheet_settings.php']) ? ' active' : '' ?>"
+                            href="<?= $appUrl ?>/app/admin/pricing_sheet_settings.php">
+                            <i class="fas fa-table"></i> Pricing Calculator Sheet
+                        </a>
+                    </li>
+                    <?php endif; ?>
                 <?php endif; ?>
 
                 <?php if (isset($permissionManager) && $permissionManager->hasAnyPermission(['job.view'])): ?>
@@ -596,6 +604,9 @@ if (!isset($permissionManager) && isset($_SESSION['user_id'])) {
                             break;
                         case 'site_settings.php':
                             echo 'sliders-h';
+                            break;
+                        case 'pricing_sheet_settings.php':
+                            echo 'table';
                             break;
                         case 'page_seo.php':
                             echo 'search';
