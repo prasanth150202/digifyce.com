@@ -90,6 +90,9 @@ try {
                                             $url = $appUrl . '/' . ltrim($url, '/');
                                         }
                                     }
+                                    if (!$isAnchor && (!$isExternal || strpos($url, $appUrl . '/') === 0)) {
+                                        $url = preg_replace('#\.php(?=$|[?\#])#i', '', $url);
+                                    }
                                     $target = $isExternal ? ' target="_blank"' : '';
                                     echo '<li><a class="hover:text-[var(--electric-blue)] transition-colors" href="' . htmlspecialchars($url) . '"' . $target . '>' . htmlspecialchars($item['label']) . '</a></li>';
                                 }

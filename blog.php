@@ -25,8 +25,7 @@ $pdo = Database::getInstance();
 
 $slug = $_GET['slug'] ?? null;
 if (!$slug) {
-    http_response_code(404);
-    echo 'Blog post not found.';
+    include __DIR__ . '/404.php';
     exit;
 }
 
@@ -41,8 +40,7 @@ $stmt = $pdo->prepare('SELECT b.*, a.name as author_name, a.avatar_url as author
 $stmt->execute([$slug]);
 $blog = $stmt->fetch(PDO::FETCH_ASSOC);
 if (!$blog) {
-    http_response_code(404);
-    echo 'Blog post not found.';
+    include __DIR__ . '/404.php';
     exit;
 }
 

@@ -22,6 +22,7 @@ $appUrl = rtrim($_ENV['APP_URL'] ?? 'https://digifyce.com', '/');
 $staticPages = [
     // Homepage
     ['/',                                '2026-06-29', '1.00'],
+    ['/leadform',                        null,         '0.80'],
     // Company
     ['/about-us',                        '2026-06-29', '0.80'],
     ['/careers',                         '2026-06-29', '0.70'],

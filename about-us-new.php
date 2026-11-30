@@ -108,7 +108,7 @@ include __DIR__ . '/app/views/header.php';
 						Our Story
 						<span class="ml-2 group-hover:translate-x-1 transition-transform">→</span>
 					</a>
-					<a href="leadform.php" class="inline-flex items-center justify-center px-8 py-4 border-2 border-white/20 text-white font-bold uppercase tracking-[0.2em] text-sm rounded-lg hover:border-white/60 transition-colors">
+					<a href="leadform" class="inline-flex items-center justify-center px-8 py-4 border-2 border-white/20 text-white font-bold uppercase tracking-[0.2em] text-sm rounded-lg hover:border-white/60 transition-colors">
 						Start Project
 					</a>
 				</div>
@@ -318,7 +318,7 @@ include __DIR__ . '/app/views/header.php';
 		</p>
 		
 		<div class="anim-stagger-3 flex flex-col sm:flex-row gap-4 justify-center">
-			<a href="leadform.php" class="inline-flex items-center justify-center px-10 py-5 bg-[var(--electric-blue)] text-white font-bold uppercase tracking-[0.2em] text-sm rounded-lg hover:shadow-2xl hover:shadow-blue-600/50 transition-all group">
+			<a href="leadform" class="inline-flex items-center justify-center px-10 py-5 bg-[var(--electric-blue)] text-white font-bold uppercase tracking-[0.2em] text-sm rounded-lg hover:shadow-2xl hover:shadow-blue-600/50 transition-all group">
 				Start Your Project
 				<span class="ml-2 group-hover:translate-x-1 transition-transform">→</span>
 			</a>

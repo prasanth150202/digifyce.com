@@ -92,7 +92,11 @@ if ($navCtaHref !== '') {
         $canonicalUrl = $protocol . "://" . $domain . $path;
     }
     ?>
+    <?php if (!empty($notFoundPage)): ?>
+    <meta name="robots" content="noindex"/>
+    <?php else: ?>
     <link rel="canonical" href="<?= htmlspecialchars($canonicalUrl) ?>" />
+    <?php endif; ?>
     <meta name="keywords" content="web design, development, digital marketing agency in coimbatore, digifyce"/>
     <meta property="og:title" content="<?= htmlspecialchars($pageTitle) ?>"/>
     <meta property="og:description" content="<?= htmlspecialchars($pageDescription) ?>"/>
@@ -144,6 +148,14 @@ if ($navCtaHref !== '') {
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
     <?php endif; ?>
+    <?php
+    // Local and tunnel hosts must not send analytics data.
+    $requestHost = strtolower((string) preg_replace('/:\d+$/', '', $_SERVER['HTTP_HOST'] ?? ''));
+    $isTestHost = (bool) preg_match('/^(localhost|127\.0\.0\.1|\[::1\])$|\.(localhost|test|ngrok\.io|ngrok\.app|ngrok\.dev|ngrok-free\.app|ngrok-free\.dev)$/', $requestHost);
+    ?>
+    <?php if ($isTestHost): ?>
+    <script>window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);}</script>
+    <?php else: ?>
     <script type="text/javascript">     (function(c,l,a,r,i,t,y){         c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};         t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;         y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);     })(window, document, "clarity", "script", "w58ca53ero"); </script>
     <!-- Google tag (gtag.js) --> <script async src="https://www.googletagmanager.com/gtag/js?id=G-2D5QYRRXZG"></script> <script>   window.dataLayer = window.dataLayer || [];   function gtag(){dataLayer.push(arguments);}   gtag('js', new Date());   gtag('config', 'G-2D5QYRRXZG'); </script>
     <!-- Google Tag Manager -->
@@ -153,6 +165,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
 })(window,document,'script','dataLayer','GTM-TDJJXH8X');</script>
 <!-- End Google Tag Manager -->
+    <?php endif; ?>
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'"/>
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" media="print" onload="this.media='all'"/>
     <noscript>
@@ -335,84 +348,12 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             text-transform: uppercase !important;
         }
     </style>
-    <style>
-       /* Preloader Wrapper */
-#preloader {
-    position: fixed;
-    inset: 0;
-    z-index: 99999;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: opacity 0.6s ease;
-}
-
-/* Blur Background */
-.preloader-overlay {
-    position: absolute;
-    inset: 0;
-    background: rgba(5, 7, 10, 0.6);
-    backdrop-filter: blur(12px);.
-    -webkit-backdrop-filter: blur(12px);
-}
-
-/* Loader */
-.loader {
-    position: relative;
-    width: 120px;
-    height: 90px;
-    z-index: 2;
-}
-
-.loader:before {
-    content: "";
-    position: absolute;
-    bottom: 0px;
-    left: 45px;
-    height: 30px;
-    width: 30px;
-    border-radius: 50%;
-    background: #0066ff; /* electric blue */
-    animation: loading-bounce 0.5s ease-in-out infinite alternate;
-}
-
-@keyframes loading-bounce {
-    0% { transform: scale(1, 0.7); }
-    40% { transform: scale(0.8, 1.2); }
-    60% { transform: scale(1, 1); }
-    100% { bottom: 60px; }
-}
-
-#preloader.hide {
-    opacity: 0;
-    pointer-events: none;
-}
-    </style>
 </head>
 <body class="<?= htmlspecialchars($bodyClass) ?>">
     <!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TDJJXH8X"
-height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<?php if (!$isTestHost): ?><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TDJJXH8X"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript><?php endif; ?>
 <!-- End Google Tag Manager (noscript) -->
-    <!-- Common Preloader -->
-    <div id="preloader">
-    <div class="preloader-overlay"></div>
-    <div class="loader"></div>
-</div>
-    <script>
-        // Hide preloader when page is fully loaded
-        window.addEventListener('load', function() {
-            setTimeout(function() {
-                var preloader = document.getElementById('preloader');
-                if (preloader) {
-                    preloader.classList.add('hide');
-                    setTimeout(function() {
-                        preloader.style.display = 'none';
-                    }, 600);
-                }
-            }, 200); // slight delay for smoothness
-        });
-    </script>
     <nav class="fixed top-0 left-0 right-0 z-50 main-nav-uppercase" style="background: rgba(5, 7, 10, 0.6); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid rgba(255, 255, 255, 0.08);">
         <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 h-20 sm:h-24 flex items-center justify-between">
             <a class="flex items-center gap-2" href="<?= htmlspecialchars($appUrl) ?>">
@@ -436,6 +377,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                             } else {
                                 $url = $appUrl . '/' . ltrim($url, '/');
                             }
+                        }
+                        // Menu entries saved with ".php" would otherwise go through a redirect.
+                        if (!$isAnchor && (!$isExternal || strpos($url, $appUrl . '/') === 0)) {
+                            $url = preg_replace('#\.php(?=$|[?\#])#i', '', $url);
                         }
                         return [$url, $isExternal];
                     };
@@ -476,7 +421,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                         }
                     } catch (Exception $e) {
                         // Fallback to hardcoded menu
-                        echo '<a class="hover:text-white transition-colors" href="' . $appUrl . '/service.php">Services</a>';
+                        echo '<a class="hover:text-white transition-colors" href="' . $appUrl . '/service">Services</a>';
                         echo '<a class="hover:text-white transition-colors" href="#methodology">Methodology</a>';
                         echo '<a class="hover:text-white transition-colors" href="#work">Work</a>';
                     }
@@ -520,7 +465,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                             }
                         }
                     } catch (Exception $e) {
-                        echo '<a class="hover:text-white transition-colors" href="' . $appUrl . '/service.php">Services</a>';
+                        echo '<a class="hover:text-white transition-colors" href="' . $appUrl . '/service">Services</a>';
                         echo '<a class="hover:text-white transition-colors" href="#methodology">Methodology</a>';
                         echo '<a class="hover:text-white transition-colors" href="#work">Work</a>';
                     }

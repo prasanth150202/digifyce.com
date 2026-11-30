@@ -1960,7 +1960,7 @@ $_mq_str = implode(' <span class="mq-sep">◆</span> ', array_map('htmlspecialch
     /* ── Solutions lead form jump ───────── */
     document.querySelectorAll('.sol-row').forEach(row => {
       const goLeadForm = () => {
-        window.location.href = 'leadform.php';
+        window.location.href = 'leadform';
       };
       row.addEventListener('click', goLeadForm);
       row.addEventListener('keydown', (e) => {
