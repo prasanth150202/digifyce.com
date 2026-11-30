@@ -47,7 +47,6 @@ if (preg_match('#/blog_list(?:/(?:category|tag)/[^/]+)?/page/1/?$#', $requestPat
 }
 
 // Redirect old ?-style URLs to clean path-based URLs
-$requestPath = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
 if (!preg_match('#/blog_list/(category|tag|page)/#', $requestPath)) {
     $cleanUrl = $appUrl . '/blog_list';
     $redirectNeeded = false;
