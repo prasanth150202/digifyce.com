@@ -156,8 +156,9 @@ if ($navCtaHref !== '') {
     <?php if ($isTestHost): ?>
     <script>window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);}</script>
     <?php else: ?>
-    <script type="text/javascript">     (function(c,l,a,r,i,t,y){         c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};         t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;         y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);     })(window, document, "clarity", "script", "w58ca53ero"); </script>
-    <!-- Google tag (gtag.js) --> <script async src="https://www.googletagmanager.com/gtag/js?id=G-2D5QYRRXZG"></script> <script>   window.dataLayer = window.dataLayer || [];   function gtag(){dataLayer.push(arguments);}   gtag('js', new Date());   gtag('config', 'G-2D5QYRRXZG'); </script>
+    <!-- GA4 (G-2D5QYRRXZG) and Microsoft Clarity are loaded by the GTM container below.
+         Loading them here as well counted every page view twice. -->
+    <script>window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);}</script>
     <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],

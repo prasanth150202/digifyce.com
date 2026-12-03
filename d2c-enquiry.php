@@ -2,6 +2,7 @@
 // D2C brand enquiry lead page: a standalone landing page (no site header/footer,
 // light theme, self-contained CSS). Each submission is appended to a Google
 // Sheet via app/utilities/GoogleSheetLead.php (setup: tools/google-sheets/d2c-leads.gs).
+session_start();
 require_once __DIR__ . '/app/utilities/AppUrl.php';
 require_once __DIR__ . '/app/utilities/GoogleSheetLead.php';
 $appUrl = AppUrl::resolve();
@@ -53,6 +54,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         if ($saved) {
             // Redirect so refreshing the thank-you view never re-submits the lead.
+            if (!$isBot) {
+                $_SESSION['lead_event'] = 'd2c_enquiry';
+            }
             header('Location: ' . $appUrl . '/d2c-enquiry?success=1');
             exit;
         }
@@ -81,11 +85,8 @@ $e = static function ($value) {
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-    <!-- Microsoft Clarity -->
-    <script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","w58ca53ero");</script>
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-2D5QYRRXZG"></script>
-    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-2D5QYRRXZG');</script>
+    <!-- GA4 and Microsoft Clarity are loaded by the GTM container below. -->
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}</script>
     <!-- Google Tag Manager -->
     <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-TDJJXH8X');</script>
 
@@ -263,6 +264,9 @@ $e = static function ($value) {
 <main>
     <div class="card">
         <?php if ($submitted): ?>
+        <?php if (!empty($_SESSION['lead_event'])): unset($_SESSION['lead_event']); ?>
+        <script>window.dataLayer = window.dataLayer || []; window.dataLayer.push({event: 'generate_lead', lead_source: 'd2c_enquiry'});</script>
+        <?php endif; ?>
         <div class="thanks">
             <div class="check" aria-hidden="true">
                 <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>

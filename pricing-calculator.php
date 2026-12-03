@@ -854,6 +854,8 @@ include __DIR__ . '/app/views/header.php';
                 S.step = RESULT_STEP - 1;
                 save();
                 try { sessionStorage.setItem(NAME_KEY, name.split(/\s+/)[0]); } catch (err) {}
+                window.dataLayer = window.dataLayer || [];
+                window.dataLayer.push({event: 'generate_lead', lead_source: 'pricing_calculator'});
                 // Its own address, so ad platforms / analytics can count it as a conversion.
                 window.location.href = THANKS_URL;
             }).catch(function () {

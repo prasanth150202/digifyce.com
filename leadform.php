@@ -252,6 +252,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 // Redirect (not re-render) so refreshing the thank-you page never
                 // re-submits the lead, and the audit token gets a bookmarkable URL.
                 $redirectUrl = $appUrl . '/leadform?success=1';
+                // Analytics: the thank-you view sends generate_lead once (not on refresh).
+                $_SESSION['lead_event'] = $crmSkipped ? 'not_qualified' : 'qualified';
                 if ($newAuditToken) {
                     $redirectUrl .= '&audit=' . $newAuditToken;
                 } elseif ($hasWebsite === 'yes' && $wantAudit === 'yes') {
@@ -280,6 +282,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 ?>
 
 <?php if ($submitted): ?>
+<?php if (!empty($_SESSION['lead_event'])): ?>
+<script>window.dataLayer = window.dataLayer || []; window.dataLayer.push({event: 'generate_lead', lead_source: 'leadform', lead_type: <?= json_encode((string) $_SESSION['lead_event']) ?>});</script>
+<?php unset($_SESSION['lead_event']); endif; ?>
 <section class="relative bg-[#030508] min-h-screen py-16 sm:py-20 lg:py-24">
     <div class="max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8">
         <div id="submissionThankYou" class="text-center" style="margin-bottom: 2rem; margin-top: 2rem;">
