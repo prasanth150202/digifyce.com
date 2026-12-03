@@ -6,6 +6,7 @@ if (!isset($_SESSION['user_id'])) {
     exit;
 }
 require_once __DIR__ . '/../../config/database.php';
+require_once __DIR__ . '/../helpers/storage.php';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $pdo = Database::getInstance();
@@ -43,7 +44,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             }
             $filename = $baseName . '-' . time() . '.' . $ext;
 
-            $uploadDir = __DIR__ . '/../../public/assets/img';
+            $uploadDir = storage_dir('public/assets/img');
             if (!is_dir($uploadDir)) {
                 mkdir($uploadDir, 0755, true);
             }

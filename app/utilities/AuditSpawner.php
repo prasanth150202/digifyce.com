@@ -1,6 +1,7 @@
 <?php
 require_once __DIR__ . '/../../config/database.php';
 require_once __DIR__ . '/AuditSignature.php';
+require_once __DIR__ . '/../helpers/storage.php';
 
 // Hands a website audit to the external audit service (tools/website_audit,
 // deployed on Render) - Scrapy, Chromium and OpenAI run there, not on this
@@ -68,17 +69,12 @@ class AuditSpawner
     }
 
     // Resolves a case_studies.file_path (e.g. "storage/case_studies/x.pdf")
-    // to an absolute path - only if it really is a file inside
-    // storage/case_studies, never anywhere else on disk.
+    // to an absolute path - only if it really is a file directly inside
+    // the case study folder (site copy or persistent storage), never anywhere else.
     public static function resolveCaseStudyFile(string $filePath): ?string
     {
-        $baseDir = realpath(__DIR__ . '/../../storage/case_studies');
-        $absPath = realpath(__DIR__ . '/../../' . ltrim($filePath, '/'));
-
-        if ($baseDir === false || $absPath === false || !is_file($absPath)) {
-            return null;
-        }
-        return strpos($absPath, $baseDir . DIRECTORY_SEPARATOR) === 0 ? $absPath : null;
+        $filePath = ltrim(str_replace('\\', '/', $filePath), '/');
+        return dirname($filePath) === 'storage/case_studies' ? storage_path($filePath) : null;
     }
 
     private static function buildJob(PDO $pdo, int $auditId, int $maxCaseStudies): ?array

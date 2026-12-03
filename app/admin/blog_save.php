@@ -6,6 +6,7 @@ if (!isset($_SESSION['user_id'])) {
     exit;
 }
 require_once __DIR__ . '/../../config/database.php';
+require_once __DIR__ . '/../helpers/storage.php';
 $pdo = Database::getInstance();
 
 function slugify($text) {
@@ -52,7 +53,7 @@ while (true) {
 }
 
 // Ensure uploads directory exists and is writable
-$uploadDir = __DIR__ . '/../../storage/uploads';
+$uploadDir = storage_dir('storage/uploads');
 if (!is_dir($uploadDir)) {
     mkdir($uploadDir, 0755, true);
 }
@@ -108,8 +109,8 @@ if ($id) {
         $oldRow = $pdo->prepare('SELECT featured_image FROM blogs WHERE id=?');
         $oldRow->execute([$id]);
         $oldFile = $oldRow->fetchColumn();
-        if ($oldFile && file_exists($uploadDir . '/' . $oldFile)) {
-            @unlink($uploadDir . '/' . $oldFile);
+        if ($oldFile) {
+            storage_delete('storage/uploads/' . $oldFile);
         }
     }
     $sql .= ' WHERE id=?';

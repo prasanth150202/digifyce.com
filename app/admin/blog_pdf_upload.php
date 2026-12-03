@@ -7,6 +7,7 @@ if (!isset($_SESSION['user_id'])) {
     exit;
 }
 require_once __DIR__ . '/../../config/database.php';
+require_once __DIR__ . '/../helpers/storage.php';
 header('Content-Type: application/json');
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
@@ -41,7 +42,7 @@ if (!in_array($mime, ['application/pdf', 'application/x-pdf'], true)) {
     exit;
 }
 
-$uploadDir = __DIR__ . '/../../storage/uploads';
+$uploadDir = storage_dir('storage/uploads');
 if (!is_dir($uploadDir)) {
     mkdir($uploadDir, 0755, true);
 }

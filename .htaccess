@@ -43,6 +43,11 @@ RewriteCond %{REQUEST_FILENAME} !-d
 RewriteCond %{THE_REQUEST} ^[A-Z]+\s([^?\s]*[^/?\s])/+[?\s]
 RewriteRule ^ %1 [R=301,L,NE]
 
+# Uploaded images kept outside the deployed code (PERSISTENT_STORAGE_DIR, see
+# app/helpers/storage.php) are served by media.php when they are not in the site folder.
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^(storage/uploads|public/assets/(?:img|site|cl_logos))/([^/]+)$ media.php?dir=$1&file=$2 [L,QSA]
+
 # Serve static files from storage/ directly — bypass all routing
 RewriteRule ^storage/ - [L]
 

@@ -3,6 +3,7 @@ session_start();
 require_once __DIR__ . '/admin_bootstrap.php';
 if (!isset($_SESSION['user_id'])) { header('Location: ' . admin_login_url()); exit; }
 require_once __DIR__ . '/../../config/database.php';
+require_once __DIR__ . '/../helpers/storage.php';
 $pdo = Database::getInstance();
 
 $id = (int)($_GET['id'] ?? 0);
@@ -21,10 +22,7 @@ if ($brand) {
 
     $logoUrl = $brand['logo_url'] ?? '';
     if ($logoUrl && strpos($logoUrl, 'public/assets/cl_logos/') !== false) {
-        $path = __DIR__ . '/../../' . ltrim($logoUrl, '/');
-        if (file_exists($path)) {
-            @unlink($path);
-        }
+        storage_delete($logoUrl);
     }
 }
 
