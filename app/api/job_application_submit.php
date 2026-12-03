@@ -4,6 +4,7 @@ header('Access-Control-Allow-Origin: *');
 header('Access-Control-Allow-Methods: POST');
 
 require_once __DIR__ . '/../../config/database.php';
+require_once __DIR__ . '/../helpers/storage.php';
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     http_response_code(405);
@@ -46,7 +47,7 @@ try {
     
     // Handle file upload if present
     if (isset($_FILES['cv']) && $_FILES['cv']['error'] === UPLOAD_ERR_OK) {
-        $uploadDir = __DIR__ . '/../../storage/uploads/cv/';
+        $uploadDir = storage_dir('storage/uploads/cv') . '/';
         if (!is_dir($uploadDir)) {
             mkdir($uploadDir, 0755, true);
         }

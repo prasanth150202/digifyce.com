@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../helpers/storage.php';
 // Public PDF download endpoint — serves uploaded PDFs with proper headers.
 // No auth required; only serves files matching the pdf_ upload pattern.
 
@@ -10,9 +11,9 @@ if (!$filename || !preg_match('/^pdf_[a-zA-Z0-9._-]+\.pdf$/i', $filename)) {
     exit('Invalid request.');
 }
 
-$filepath = __DIR__ . '/../../storage/uploads/' . $filename;
+$filepath = storage_path('storage/uploads/' . $filename);
 
-if (!file_exists($filepath) || !is_file($filepath)) {
+if ($filepath === null) {
     http_response_code(404);
     exit('File not found.');
 }

@@ -2,6 +2,7 @@
 session_start();
 require_once __DIR__ . '/admin_bootstrap.php';
 require_once __DIR__ . '/../../config/database.php';
+require_once __DIR__ . '/../helpers/storage.php';
 
 if (!isset($_SESSION['user_id'])) {
     header('Location: ' . admin_login_url());
@@ -30,10 +31,7 @@ if (isset($_GET['action']) && $_GET['action'] === 'delete' && isset($_GET['id'])
     
     // Delete CV file if exists
     if ($app && $app['cv_filepath']) {
-        $filePath = __DIR__ . '/../../' . $app['cv_filepath'];
-        if (file_exists($filePath)) {
-            unlink($filePath);
-        }
+        storage_delete($app['cv_filepath']);
     }
     
     // Delete database record
@@ -197,7 +195,7 @@ include __DIR__ . '/../views/admin_header.php';
                         </td>
                         <td>
                             <?php if ($app['cv_filepath']): ?>
-                                <a href="<?= $appUrl . '/' . htmlspecialchars($app['cv_filepath']) ?>" 
+                                <a href="cv_download.php?id=<?= (int) $app['id'] ?>" 
                                    target="_blank" 
                                    class="btn btn-sm btn-success">
                                     <i class="fas fa-download"></i> CV
@@ -309,7 +307,7 @@ function viewApplication(app) {
     document.getElementById('modal-job').textContent = app.job_title || 'Spontaneous Application';
     document.getElementById('modal-cover').textContent = app.cover_letter;
     document.getElementById('modal-cv').innerHTML = app.cv_filepath ? 
-        `<a href="<?= $appUrl ?>/${app.cv_filepath}" target="_blank" class="btn btn-sm btn-success"><i class="fas fa-download me-2"></i>${app.cv_filename}</a>` : 
+        `<a href="cv_download.php?id=${encodeURIComponent(app.id)}" target="_blank" class="btn btn-sm btn-success"><i class="fas fa-download me-2"></i>${app.cv_filename}</a>` : 
         'No CV uploaded';
     
     const statusBadges = {

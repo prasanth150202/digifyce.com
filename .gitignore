@@ -21,6 +21,7 @@
 # CVs are sensitive — keep gitignored. Blog images and PDFs are tracked so deploys don't wipe them.
 /storage/uploads/cv/*
 !/storage/uploads/cv/.gitkeep
+!/storage/uploads/cv/.htaccess
 /public/uploads/cv/*
 !/public/uploads/cv/.gitkeep
 

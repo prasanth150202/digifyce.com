@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/storage.php';
 
 function load_page_seo(PDO $pdo, string $identifier): array {
     try {
@@ -48,6 +49,10 @@ function service_schema(string $appUrl, string $pageSlug, string $serviceType, s
 function image_dims_attr(string $docRoot, string $srcPath): string {
     if ($srcPath === '' || preg_match('#^https?://#i', $srcPath)) return '';
     $abs = rtrim($docRoot, '/') . '/' . ltrim($srcPath, '/');
+    if (!is_file($abs)) {
+        // Uploaded images may be kept outside the site folder (see storage.php).
+        $abs = storage_path($srcPath) ?? $abs;
+    }
     $size = @getimagesize($abs);
     if (!$size) return '';
     return ' width="' . (int)$size[0] . '" height="' . (int)$size[1] . '"';

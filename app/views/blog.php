@@ -360,6 +360,8 @@ include __DIR__ . '/header.php';
                             .then(function(res) {
                                 msg.className = 'mb-5 rounded-lg p-4 text-xs font-medium text-center border';
                                 if (res.success) {
+                                    window.dataLayer = window.dataLayer || [];
+                                    window.dataLayer.push({event: 'generate_lead', lead_source: 'blog_sidebar'});
                                     msg.classList.add('border-green-500/30','bg-green-500/10','text-green-300');
                                     msg.textContent = '✓ ' + res.message;
                                     form.reset();
@@ -579,6 +581,8 @@ include __DIR__ . '/header.php';
         .then(function (r) { return r.json(); })
         .then(function (res) {
             if (res.success) {
+                window.dataLayer = window.dataLayer || [];
+                window.dataLayer.push({event: 'generate_lead', lead_source: 'blog_pdf'});
                 closeModal();
                 // Navigate to the download URL — pdf-download.php sends
                 // Content-Disposition: attachment so the page stays put

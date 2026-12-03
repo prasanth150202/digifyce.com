@@ -3,6 +3,7 @@ session_start();
 require_once __DIR__ . '/admin_bootstrap.php';
 if (!isset($_SESSION['user_id'])) { header('Location: ' . admin_login_url()); exit; }
 require_once __DIR__ . '/../../config/database.php';
+require_once __DIR__ . '/../helpers/storage.php';
 $pdo = Database::getInstance();
 
 $title = trim($_POST['title'] ?? '');
@@ -40,7 +41,7 @@ $filename = $baseName . '-' . time() . '.' . $ext;
 
 // storage/, not public/assets/ - these are internal source documents for
 // the AI to read, not brand assets meant to be linked/displayed site-wide.
-$uploadDir = __DIR__ . '/../../storage/case_studies';
+$uploadDir = storage_dir('storage/case_studies');
 if (!is_dir($uploadDir)) {
     mkdir($uploadDir, 0755, true);
 }

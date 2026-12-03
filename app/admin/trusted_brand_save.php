@@ -3,6 +3,7 @@ session_start();
 require_once __DIR__ . '/admin_bootstrap.php';
 if (!isset($_SESSION['user_id'])) { header('Location: ' . admin_login_url()); exit; }
 require_once __DIR__ . '/../../config/database.php';
+require_once __DIR__ . '/../helpers/storage.php';
 $pdo = Database::getInstance();
 
 $name = trim($_POST['name'] ?? '');
@@ -34,7 +35,7 @@ if ($baseName === '') {
 }
 $filename = $baseName . '-' . time() . '.' . $ext;
 
-$uploadDir = __DIR__ . '/../../public/assets/cl_logos';
+$uploadDir = storage_dir('public/assets/cl_logos');
 if (!is_dir($uploadDir)) {
     mkdir($uploadDir, 0755, true);
 }
