@@ -7,7 +7,29 @@ if (!isset($_SESSION['user_id'])) {
 }
 $pageTitle = 'Admin Dashboard';
 include __DIR__ . '/../views/admin_header.php';
+require_once __DIR__ . '/../helpers/storage.php';
+$persistentRoot = storage_persistent_root();
+$persistentWritable = $persistentRoot !== null && is_writable(storage_dir('storage/uploads'));
 ?>
+
+<?php // Where new uploads are saved: only the persistent folder survives a deploy. ?>
+<?php if ($persistentRoot !== null && $persistentWritable): ?>
+<div class="alert alert-success mb-4" role="status">
+    <strong>Uploads are safe from deploys.</strong> New images, PDFs, logos and CVs are saved to
+    <code><?= htmlspecialchars($persistentRoot) ?></code>.
+</div>
+<?php elseif ($persistentRoot !== null): ?>
+<div class="alert alert-danger mb-4" role="alert">
+    <strong>Uploads folder is not writable.</strong> The site found
+    <code><?= htmlspecialchars($persistentRoot) ?></code> but cannot write to it. Set its permissions to 755.
+</div>
+<?php else: ?>
+<div class="alert alert-danger mb-4" role="alert">
+    <strong>Uploads will be deleted on the next deploy.</strong> No persistent folder was found, so new uploads
+    are saved inside the site folder. Create a folder called <code>persistent</code> next to the site folder
+    (<code><?= htmlspecialchars(dirname(storage_site_root())) ?></code>).
+</div>
+<?php endif; ?>
 
 <div class="row g-4 mb-5">
     <div class="col-md-3">
