@@ -3,10 +3,12 @@
 //
 // A Git deploy replaces the site folder, so any file that is not in the repo
 // (a new blog image, a CV, a logo uploaded in the admin panel) is deleted on
-// the next deploy. When PERSISTENT_STORAGE_DIR is set in .env to a folder
-// outside the deployed code, new uploads are written there instead and read
-// back from there. Without it, everything works as before (files stay inside
-// the site folder).
+// the next deploy. New uploads are therefore written to a folder outside the
+// deployed code, and read back from there:
+//   1. the folder named by PERSISTENT_STORAGE_DIR in .env, if it exists, else
+//   2. a folder called "persistent" next to the site folder
+//      (on Hostinger: domains/digifyce.com/persistent, beside public_html).
+// If neither exists, everything works as before (files stay inside the site folder).
 //
 // The paths saved in the database do not change ("storage/uploads/x.webp",
 // "public/assets/cl_logos/x.png"), so URLs and existing rows keep working:
@@ -25,7 +27,7 @@ function storage_site_root(): string {
     return dirname(__DIR__, 2);
 }
 
-// The persistent folder from .env, or null when it is not set up.
+// The persistent folder (see above), or null when there is none.
 function storage_persistent_root(): ?string {
     static $root = false;
     if ($root !== false) {
@@ -46,8 +48,14 @@ function storage_persistent_root(): ?string {
             }
         }
     }
-    $real = $value ? realpath($value) : false;
-    $root = ($real && is_dir($real)) ? $real : null;
+    $root = null;
+    foreach ([$value, dirname(storage_site_root()) . '/persistent'] as $candidate) {
+        $real = $candidate ? @realpath($candidate) : false;
+        if ($real && @is_dir($real)) {
+            $root = $real;
+            break;
+        }
+    }
     return $root;
 }
 
