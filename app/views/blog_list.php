@@ -150,7 +150,7 @@ include __DIR__ . '/header.php';
                             </div>
                         </div>
                         <?php if ($blog['featured_image']): ?>
-                            <div class="relative w-full md:w-80 lg:w-96 overflow-hidden rounded-lg grainy-overlay thumbnail-glow transition-all duration-500">
+                            <div class="relative w-full md:w-80 lg:w-96 overflow-hidden rounded-lg grainy-overlay thumbnail-glow transition-all duration-500" style="align-self:flex-start">
                                 <div class="aspect-video w-full bg-cover bg-center thumbnail-img" style="background-image: url('<?= $appUrl ?>/storage/uploads/<?= htmlspecialchars($blog['featured_image']) ?>');"></div>
                             </div>
                         <?php endif; ?>
