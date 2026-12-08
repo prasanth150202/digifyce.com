@@ -72,7 +72,7 @@ $orderBy = match($sort) {
 };
 
 $blogs = $pdo->query("
-    SELECT b.id, b.title, b.slug, b.status, b.published_at, b.updated_at,
+    SELECT b.id, b.title, b.slug, b.status, b.published_at, b.scheduled_at, b.updated_at,
            b.sort_order, b.meta_title, b.meta_description, a.name AS author
     FROM blogs b
     LEFT JOIN blog_authors a ON b.author_id = a.id
@@ -273,7 +273,15 @@ include __DIR__ . '/../views/admin_header.php';
                         </td>
                         <td class="small text-muted"><?= htmlspecialchars($blog['author'] ?? '—') ?></td>
                         <td><span class="badge <?= $statusClass ?>"><?= htmlspecialchars($blog['status']) ?></span></td>
-                        <td class="small text-muted"><?= $blog['published_at'] ? date('d M Y', strtotime($blog['published_at'])) : '—' ?></td>
+                        <td class="small text-muted"><?php
+                            if (!empty($blog['published_at'])) {
+                                echo date('d M Y', strtotime($blog['published_at']));
+                            } elseif (!empty($blog['scheduled_at'])) {
+                                echo 'Planned<br>' . date('d M Y', strtotime($blog['scheduled_at']));
+                            } else {
+                                echo '—';
+                            }
+                        ?></td>
                         <td class="small text-muted"><?= $blog['updated_at'] ? date('d M Y, H:i', strtotime($blog['updated_at'])) : '—' ?></td>
                         <td class="text-center">
                             <?php if ($hasSeo): ?>
