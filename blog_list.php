@@ -22,6 +22,8 @@ if (file_exists($envFile)) {
 
 
 $pdo = Database::getInstance();
+require_once __DIR__ . '/app/utilities/PublishScheduled.php';
+publish_due_blogs($pdo);
 
 // Redirect /blog?slug=X to /blog/X (old query-string blog post links)
 if (!empty($_GET['slug'])) {

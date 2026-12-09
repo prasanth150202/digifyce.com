@@ -22,6 +22,8 @@ if (file_exists($envFile)) {
 }
 
 $pdo = Database::getInstance();
+require_once __DIR__ . '/app/utilities/PublishScheduled.php';
+publish_due_blogs($pdo);
 
 $slug = $_GET['slug'] ?? null;
 if (!$slug) {

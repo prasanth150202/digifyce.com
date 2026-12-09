@@ -7,6 +7,8 @@ require_once __DIR__ . '/config/database.php';
 $blogs = [];
 try {
     $pdo = Database::getInstance();
+    require_once __DIR__ . '/app/utilities/PublishScheduled.php';
+    publish_due_blogs($pdo);
     $blogs = $pdo->query(
         'SELECT slug, published_at, updated_at, created_at FROM blogs
          WHERE status = "published" ORDER BY published_at DESC, id DESC'
