@@ -182,9 +182,13 @@ include __DIR__ . '/../views/admin_header.php';
                             </a>
                         </td>
                         <td>
-                            <a href="<?= htmlspecialchars($app['portfolio_url']) ?>" target="_blank" class="btn btn-sm btn-outline-secondary">
+                            <?php if (preg_match('#^https?://#i', (string) $app['portfolio_url'])): ?>
+                            <a href="<?= htmlspecialchars($app['portfolio_url']) ?>" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-secondary">
                                 <i class="fas fa-external-link-alt"></i>
                             </a>
+                            <?php else: ?>
+                                <span class="text-muted">-</span>
+                            <?php endif; ?>
                         </td>
                         <td>
                             <?php if ($app['job_title']): ?>
@@ -302,8 +306,16 @@ include __DIR__ . '/../views/admin_header.php';
 function viewApplication(app) {
     document.getElementById('modal-name').textContent = app.full_name;
     document.getElementById('modal-email').textContent = app.email;
-    document.getElementById('modal-portfolio').innerHTML = 
-        `<a href="${app.portfolio_url}" target="_blank">${app.portfolio_url}</a>`;
+    // Applicant input: build the node, never innerHTML, and link http(s) only.
+    const url = app.portfolio_url || '';
+    const portfolio = document.createElement(/^https?:\/\//i.test(url) ? 'a' : 'span');
+    portfolio.textContent = url;
+    if (portfolio.tagName === 'A') {
+        portfolio.href = url;
+        portfolio.target = '_blank';
+        portfolio.rel = 'noopener noreferrer';
+    }
+    document.getElementById('modal-portfolio').replaceChildren(portfolio);
     document.getElementById('modal-job').textContent = app.job_title || 'Spontaneous Application';
     document.getElementById('modal-cover').textContent = app.cover_letter;
     document.getElementById('modal-cv').innerHTML = app.cv_filepath ? 

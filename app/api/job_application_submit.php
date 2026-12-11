@@ -36,7 +36,8 @@ try {
     }
     
     // Validate URL
-    if (!filter_var($portfolioUrl, FILTER_VALIDATE_URL)) {
+    // http(s) only: FILTER_VALIDATE_URL alone accepts javascript:// links.
+    if (!filter_var($portfolioUrl, FILTER_VALIDATE_URL) || !preg_match('#^https?://#i', $portfolioUrl)) {
         http_response_code(400);
         echo json_encode(['success' => false, 'message' => 'Invalid portfolio URL']);
         exit;

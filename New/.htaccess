@@ -1,11 +1,9 @@
-<IfModule mod_rewrite.c>
-RewriteEngine On
-RewriteBase /digifyce2/
-
-ErrorDocument 404 /digifyce2/404.php
-
-# Pages: /pages/slug -> pages.php?slug=slug
-RewriteCond %{REQUEST_FILENAME} !-f
-RewriteCond %{REQUEST_FILENAME} !-d
-RewriteRule ^pages/([^/]+)/?$ pages.php?slug=$1 [L,QSA]
+# Old copy of the site (including an uploaded CV): nothing here is public.
+Options -Indexes
+<IfModule mod_authz_core.c>
+    Require all denied
+</IfModule>
+<IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
 </IfModule>
