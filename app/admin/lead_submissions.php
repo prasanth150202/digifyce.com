@@ -43,7 +43,7 @@ $businessTypeLabels = [
     'retailer_reseller'      => 'Retailer / reseller of other brands',
     'wholesaler_b2b'         => 'Wholesaler / B2B supplier',
     'planning_to_launch'     => 'Planning to launch',
-    'service_business'       => 'Service business (salon, studio, etc.)',
+    'service_business'       => 'Service business',
     'pricing_calculator'     => 'Pricing calculator',
     // Legacy values from submissions made before the options changed
     'own_manufacturer'       => 'Own Manufacturer',
@@ -55,6 +55,10 @@ $industryLabels = [
     'food_beverage_fmcg'      => 'Food, beverages & packaged goods',
     'fashion_apparel_textile' => 'Fashion, apparel & textiles',
     'other_consumer_product'  => 'Other consumer product',
+    'real_estate'             => 'Real estate',
+    'saas_software'           => 'SaaS & software',
+    'technology_services'     => 'Technology & IT services',
+    'other_service'           => 'Other service',
     // Legacy values from submissions made before the options changed
     'fmcg'     => 'FMCG',
     'textile'  => 'Textile',

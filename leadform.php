@@ -27,13 +27,17 @@ $businessTypeOptions = [
     'retailer_reseller'      => 'Retailer / reseller of other brands',
     'wholesaler_b2b'         => 'Wholesaler / B2B supplier',
     'planning_to_launch'     => 'Planning to launch',
-    'service_business'       => 'Service business (salon, studio, etc.)',
+    'service_business'       => 'Service business (real estate, SaaS, technology, salon, etc.)',
 ];
 $industryOptions = [
     'beauty_personal_care'    => 'Beauty & personal care products: makeup, kajal, skincare, haircare',
     'food_beverage_fmcg'      => 'Food, beverages & packaged consumer goods',
     'fashion_apparel_textile' => 'Fashion, apparel & textiles',
     'other_consumer_product'  => 'Other consumer product',
+    'real_estate'             => 'Real estate: apartments, villas, plots, commercial',
+    'saas_software'           => 'SaaS & software products',
+    'technology_services'     => 'Technology & IT services',
+    'other_service'           => 'Other service: education, health, salon, finance and more',
 ];
 // The industry option that reveals the required "What product?" text box.
 $industryOtherKey = 'other_consumer_product';
@@ -42,7 +46,7 @@ $industryOtherKey = 'other_consumer_product';
 // straight to the thank-you page and are saved, but never sent to the CRM.
 // Mirrored in the step-3 Next handler in the script below.
 $crmSkipBudgets = ['50000'];
-$crmSkipBusinessTypes = ['planning_to_launch', 'service_business'];
+$crmSkipBusinessTypes = ['planning_to_launch'];
 $budgetOptions = ['50000' => '₹50,000', '1lakh' => '₹1 Lakh', 'above_1lakh' => 'Above ₹1 Lakh'];
 $adSpendOptions = ['under-25k' => 'Under ₹25k', '25k-50k' => '₹25k - ₹50k', '50k-1l' => '₹50k - ₹1L', '1l-3l' => '₹1L - ₹3L', '3l-plus' => '₹3L+'];
 $roasOptions = ['below-1x' => 'Below 1x', '1x-2x' => '1x - 2x', '2x-4x' => '2x - 4x', '4x-6x' => '4x - 6x', '6x-plus' => '6x+', 'not-sure' => 'Not sure'];
@@ -471,7 +475,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     <!-- Step 4: Marketing -->
                     <div class="form-step grid grid-cols-1 md:grid-cols-2 gap-6 hidden" data-step="3">
                         <div class="md:col-span-2">
-                            <span class="text-[10px] uppercase tracking-[0.3em] text-slate-500 block mb-3">What does your brand sell? <span class="text-[var(--electric-blue)]">*</span></span>
+                            <span class="text-[10px] uppercase tracking-[0.3em] text-slate-500 block mb-3">What does your business sell? <span class="text-[var(--electric-blue)]">*</span></span>
                             <div class="lf-radio-group" data-required-radio="industry" role="radiogroup">
                                 <?php foreach ($industryOptions as $val => $label): ?>
                                 <?php
@@ -490,7 +494,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                                 </label>
                                 <?php endforeach; ?>
                             </div>
-                            <p class="field-error hidden mt-2 text-xs text-red-400">Please select what your brand sells.</p>
+                            <p class="field-error hidden mt-2 text-xs text-red-400">Please select what your business sells.</p>
                         </div>
                         <div id="industryOtherWrap" class="hidden md:col-span-2">
                             <label for="industryOtherInput" class="text-[10px] uppercase tracking-[0.3em] text-slate-500">What product? <span class="text-[var(--electric-blue)]">*</span></label>
