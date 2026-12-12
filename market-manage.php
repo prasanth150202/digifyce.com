@@ -1254,4 +1254,5 @@ include __DIR__ . '/app/views/header.php';
     });
 </script>
 
+<?php include __DIR__ . '/app/views/enquiry-block.php'; ?>
 <?php include __DIR__ . '/app/views/footer.php'; ?>

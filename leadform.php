@@ -11,6 +11,7 @@ include __DIR__ . '/app/views/header.php';
 ?>
 <?php
 require_once __DIR__ . '/config/database.php';
+require_once __DIR__ . '/app/utilities/CrmWebhook.php';
 require_once __DIR__ . '/app/utilities/AuditTrigger.php';
 $selectedServicesText = '';
 
@@ -209,7 +210,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 if ($crmSkipped) {
                     error_log("leadform.php: lead $leadId saved but not sent to CRM (budget=$budget, business_type=$businessType)");
                 } else {
-                $crmWebhookUrl = 'https://crm.zingbot.io/api/external/webhook_receiver_dynamic.php?org_id=10&conn_id=47674d8c390bb72696198f81797f238f&api_key=1e3d1ca5c5fe8226550f05824b3b9b83c152dafc4ccb665f30bb798693671fd4';
+                $crmWebhookUrl = CrmWebhook::URL;
 
                 $leadData = [
                     'id' => $leadId,

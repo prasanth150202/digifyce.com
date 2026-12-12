@@ -21,6 +21,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 }
 
 require_once __DIR__ . '/../../config/database.php';
+require_once __DIR__ . '/../utilities/CrmWebhook.php';
 require_once __DIR__ . '/../utilities/PricingSheet.php';
 
 function pc_fail($code, $message) {
@@ -186,7 +187,7 @@ session_write_close(); // don't hold the session lock while waiting on the CRM
 if ($crmSkipped) {
     error_log("pricing_calculator_lead.php: lead $leadId saved but not sent to CRM (budget=$budget)");
 } else {
-    $crmWebhookUrl = 'https://crm.zingbot.io/api/external/webhook_receiver_dynamic.php?org_id=10&conn_id=47674d8c390bb72696198f81797f238f&api_key=1e3d1ca5c5fe8226550f05824b3b9b83c152dafc4ccb665f30bb798693671fd4';
+    $crmWebhookUrl = CrmWebhook::URL;
     $leadData = [
         'id'           => $leadId,
         'source'       => 'Pricing calculator',

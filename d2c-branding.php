@@ -2072,4 +2072,5 @@ $_mq_str = implode(' <span class="mq-sep">◆</span> ', array_map('htmlspecialch
   })();
 </script>
 
+<?php include __DIR__ . '/app/views/enquiry-block.php'; ?>
 <?php include __DIR__ . '/app/views/footer.php'; ?>
