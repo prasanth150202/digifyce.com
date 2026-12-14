@@ -1644,6 +1644,8 @@ $_mq_str = implode(' <span class="mq-sep">◆</span> ', array_map('htmlspecialch
     <div class="intro-grid">
       <div class="intro-number" data-reveal="left"><?= htmlspecialchars($d2c_sh['intro']['eyebrow'] ?? 'WHY') ?></div>
       <div data-reveal data-delay="1">
+        <h2 style="font-size:1.75rem; margin-bottom:1rem;">What is D2C branding?</h2>
+        <p style="margin-bottom:2.5rem;">D2C branding is how a brand that sells directly to customers makes itself recognised and trusted. It covers positioning, name and visual identity, packaging, website and messaging. Because no retailer stands between the brand and the buyer, every screen, parcel and message shapes whether that customer buys again.</p>
         <div class="label" style="margin-bottom:1.5rem; font-size:24px"><?= htmlspecialchars($d2c_sh['intro']['heading'] ?? 'Understanding the Challenges') ?></div>
 
         <p><?= htmlspecialchars($d2c_sh['intro']['sub_text'] ?? 'Many D2C brands struggle to achieve consistent growth because their branding lacks clarity and direction. In a crowded digital marketplace, customers are constantly exposed to multiple choices and without a strong brand identity, it becomes difficult to capture attention and build trust.') ?></p>

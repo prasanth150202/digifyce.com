@@ -1013,6 +1013,13 @@ include __DIR__ . '/app/views/header.php';
 		</div>
 	</section>
 
+	<section class="pm-section tight text-center">
+		<div class="pm-wrap px-4 sm:px-6 lg:px-8">
+			<h2 class="text-3xl sm:text-4xl font-black tracking-tight leading-tight mx-auto max-w-3xl">What is performance marketing for e-commerce?</h2>
+			<p class="pm-sub mt-6 mx-auto max-w-3xl text-lg">Performance marketing for e-commerce is advertising judged by measurable results such as sales, leads and cost per customer. Stores run campaigns on platforms such as Google and Meta, track what each one brings in, and move budget toward what stays profitable after product, shipping, payment and return costs.</p>
+		</div>
+	</section>
+
 	<div class="overflow-x-auto">
 		<table class="w-full text-left border-collapse">
 			<thead>
