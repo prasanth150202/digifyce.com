@@ -1,0 +1,33 @@
+# Digifyce
+
+> Digifyce is a marketing agency based in Coimbatore, India. It works with brands, especially direct-to-consumer (D2C) and ecommerce brands, on performance marketing, branding, Shopify and ecommerce development, Amazon and Flipkart marketplace management, content, creative work and product and ad film shoots.
+
+Company: Digifyce Global Pvt Ltd. Website: https://digifyce.com/
+
+## Services
+- [D2C marketing](https://digifyce.com/d2c): Marketing for direct-to-consumer brands in India.
+- [Performance marketing](https://digifyce.com/performance-marketing-service): Meta ads, Google Ads, SEO and lead generation.
+- [Shopify development](https://digifyce.com/shopify-development): New Shopify stores, Shopify Plus and store migration.
+- [Ecommerce marketing](https://digifyce.com/e-commerce-marketing-service): Online stores on Shopify, WooCommerce or custom builds.
+- [Marketplace management](https://digifyce.com/marketplace-management-service): Amazon and Flipkart account management.
+- [D2C branding](https://digifyce.com/d2c-branding-service): Brand identity, packaging and positioning.
+- [Ad films and product photography](https://digifyce.com/commercial-shoot-service): Shoots for brands.
+- [Content marketing](https://digifyce.com/content-marketing-service): Content planning and production.
+- [Creative development](https://digifyce.com/creative-development): Design and ad creatives.
+
+## Guides
+- [Break-even ROAS](https://digifyce.com/blog/break-even-roas-d2c-brands): Formula with a worked rupee example.
+- [CAC and payback](https://digifyce.com/blog/cac-payback-d2c-brands): How much a D2C brand can pay for a customer.
+- [Why Meta ads CAC goes up](https://digifyce.com/blog/why-did-your-cac-go-up): How to find the cause.
+- [Meta Ads, GA4 and Shopify numbers](https://digifyce.com/blog/meta-ads-ga4-shopify-sales-numbers): Why sales figures differ.
+- [Shopify migration checklist](https://digifyce.com/blog/shopify-migration-checklist): Steps for moving a store to Shopify.
+- [Shopify development cost in India](https://digifyce.com/blog/shopify-development-cost-india): What affects the price.
+- [Shopify vs WooCommerce](https://digifyce.com/blog/shopify-vs-woocommerce-for-d2c-brands): Comparison for D2C brands.
+
+## Case studies
+- [Nightwear brand launch](https://digifyce.com/blog/d2c-nightwear-prepaid-launch-case-study): First month of a new D2C store with prepaid orders only.
+
+## Company
+- [About](https://digifyce.com/about-us)
+- [Contact](https://digifyce.com/contact)
+- [Blog](https://digifyce.com/blog)
