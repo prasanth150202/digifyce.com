@@ -827,6 +827,13 @@ include __DIR__ . '/app/views/header.php';
 		</div>
 	</section>
 
+<section style="padding:4rem 1.5rem; text-align:center; background:#05070a; color:#fff; position:relative; z-index:30;">
+  <div style="max-width:48rem; margin:0 auto;">
+    <h2 style="font-size:clamp(1.5rem,3vw,2.25rem); font-weight:800; line-height:1.2; margin:0 0 1.25rem; color:#fff;">What is a commercial shoot for a brand?</h2>
+    <p style="font-size:1.05rem; line-height:1.7; margin:0; color:rgba(255,255,255,.75);">A commercial shoot produces the photos and videos a brand uses to sell, such as product photography, ad films, short-form videos and creator-style content. It is planned around the product, the audience and the platform, so each asset has a clear job on your store, marketplace listing or ad.</p>
+  </div>
+</section>
+
 
 	<!-- Scrolling photo shoot -->
 	<div class="mb-4 sm:mb-8 lg:mb-12 text-center mt-10 sm:mt-20">

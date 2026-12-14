@@ -1651,6 +1651,13 @@ include __DIR__ . '/app/views/header.php';
   </div>
 </section>
 
+<section style="padding:4rem 1.5rem; text-align:center; background:#05070a; color:#fff; position:relative; z-index:30;">
+  <div style="max-width:48rem; margin:0 auto;">
+    <h2 style="font-size:clamp(1.5rem,3vw,2.25rem); font-weight:800; line-height:1.2; margin:0 0 1.25rem; color:#fff;">What is creative development in marketing?</h2>
+    <p style="font-size:1.05rem; line-height:1.7; margin:0; color:rgba(255,255,255,.75);">Creative development is the planning and production of the visuals a brand uses in its marketing, including graphic design, video editing, ad creatives and brand assets. Producing them as one connected set keeps the brand recognisable and gives each platform and campaign the right format.</p>
+  </div>
+</section>
+
 <!-- ══ MARQUEE ══════════════════════════════════════ -->
 <div id="mq">
   <div class="mq-t">

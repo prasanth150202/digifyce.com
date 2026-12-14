@@ -860,6 +860,13 @@ include __DIR__ . '/app/views/header.php';
         </div>
     </section>
 
+<section style="padding:4rem 1.5rem; text-align:center; background:#05070a; color:#fff; position:relative; z-index:30;">
+  <div style="max-width:48rem; margin:0 auto;">
+    <h2 style="font-size:clamp(1.5rem,3vw,2.25rem); font-weight:800; line-height:1.2; margin:0 0 1.25rem; color:#fff;">What does marketplace management include for Amazon and Flipkart?</h2>
+    <p style="font-size:1.05rem; line-height:1.7; margin:0; color:rgba(255,255,255,.75);">Marketplace management is the day-to-day running of a brand's Amazon and Flipkart accounts. It covers product listings and images, keyword research, pricing, inventory, account health and sponsored ads. The aim is to help the right buyers find your products, convert more of them and avoid stock-outs that lower your rank.</p>
+  </div>
+</section>
+
     <!-- 2. Core Problem (Interactive Spotlight Grid) -->
     <section class="py-20 md:py-32 bg-[#05070a] border-y border-white/5 relative z-20" id="friction-section">
         <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">

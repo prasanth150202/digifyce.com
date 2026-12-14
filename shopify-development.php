@@ -1241,6 +1241,13 @@ include __DIR__ . '/app/views/header.php';
 		</div>
 	</section>
 
+<section style="padding:4rem 1.5rem; text-align:center; background:#05070a; color:#fff; position:relative; z-index:30;">
+  <div style="max-width:48rem; margin:0 auto;">
+    <h2 style="font-size:clamp(1.5rem,3vw,2.25rem); font-weight:800; line-height:1.2; margin:0 0 1.25rem; color:#fff;">What does a Shopify development company do?</h2>
+    <p style="font-size:1.05rem; line-height:1.7; margin:0; color:rgba(255,255,255,.75);">A Shopify development company builds, moves and maintains online stores on Shopify. The work includes theme design and custom Liquid code, checkout and app setup, migration from WooCommerce, Magento or custom platforms, integrations with tools such as ERP or CRM, and support after the store goes live.</p>
+  </div>
+</section>
+
 	<!-- ══ WHO THIS IS FOR: A FILM THAT SCROLLS SIDEWAYS ═══ -->
 	<section class="sd-film sd-alt" id="who-its-for" data-sd-film>
 		<div class="sd-film-pin">
