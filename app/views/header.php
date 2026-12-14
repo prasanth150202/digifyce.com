@@ -115,8 +115,8 @@ if ($navCtaHref !== '') {
     <?php endif; ?>
     <?php
     // Organization + WebSite JSON-LD (sitewide). Only verifiable, already-public
-    // facts are included here — no NAP/address/phone until real values exist,
-    // per SEO audit guidance not to fabricate business identity data.
+    // facts are included here: the phone is the one shown on the site's call and
+    // WhatsApp buttons; no address until a confirmed one exists.
     $orgSchema = [
         '@context' => 'https://schema.org',
         '@type' => 'Organization',
@@ -124,6 +124,7 @@ if ($navCtaHref !== '') {
         'name' => 'Digifyce',
         'url' => $appUrl . '/',
         'description' => 'Digifyce is a digital marketing agency in India helping brands grow through performance marketing, branding, e-commerce marketing, marketplace management, creative development, content marketing, and lead generation services.',
+        'telephone' => '+919585800776',
     ];
     if (!empty($siteLogo)) {
         $orgSchema['logo'] = $appUrl . '/' . ltrim($siteLogo, '/');

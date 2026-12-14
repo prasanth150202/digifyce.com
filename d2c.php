@@ -1,6 +1,17 @@
 <?php
 $pageTitle = 'D2C Marketing Agency in India | Digifyce';
 $pageDescription = 'D2C marketing agency in India for direct-to-consumer brands: D2C performance marketing, paid media, store conversion and growth strategy. Talk to Digifyce.';
+require_once __DIR__ . '/config/database.php';
+require_once __DIR__ . '/app/helpers/seo.php';
+// One list drives both the visible questions and the FAQ schema.
+$d2cFaqs = [
+    ['q' => 'How is D2C marketing different from ordinary digital marketing?', 'a' => 'You sell to the buyer yourself, so ads, store, delivery experience and repeat purchases all affect profit and have to be planned together.'],
+    ['q' => 'Do I need all six services?', 'a' => 'No. Start with the area that is holding sales back.'],
+    ['q' => 'How do you measure success?', 'a' => 'By sales, customer acquisition cost and what remains after product, shipping, payment and return costs.'],
+    ['q' => 'Can you help if I sell only on marketplaces?', 'a' => 'Yes. We can manage your listings and ads there, and help you add your own store when it makes sense.'],
+];
+$extraHead = service_schema($_ENV['APP_URL'] ?? 'http://localhost/digifyce2', 'd2c', 'D2C Marketing', $pageTitle, $pageDescription)
+    . faq_schema($d2cFaqs);
 include __DIR__ . '/app/views/header.php';
 ?>
 
@@ -626,14 +637,10 @@ include __DIR__ . '/app/views/header.php';
         <h2 class="text-3xl lg:text-4xl font-bold tracking-tighter mb-4">Who this is for</h2>
         <p class="text-white/60 text-lg mb-16">Brands with their own product already on sale that want to grow online sales profitably.</p>
         <h2 class="text-3xl lg:text-4xl font-bold tracking-tighter">Questions</h2>
-        <h3 class="text-xl font-bold mt-8 mb-2">How is D2C marketing different from ordinary digital marketing?</h3>
-        <p class="text-white/60">You sell to the buyer yourself, so ads, store, delivery experience and repeat purchases all affect profit and have to be planned together.</p>
-        <h3 class="text-xl font-bold mt-8 mb-2">Do I need all six services?</h3>
-        <p class="text-white/60">No. Start with the area that is holding sales back.</p>
-        <h3 class="text-xl font-bold mt-8 mb-2">How do you measure success?</h3>
-        <p class="text-white/60">By sales, customer acquisition cost and what remains after product, shipping, payment and return costs. See <a href="/blog/break-even-roas-d2c-brands" class="text-[var(--electric-blue)] underline">how to calculate break-even ROAS</a>.</p>
-        <h3 class="text-xl font-bold mt-8 mb-2">Can you help if I sell only on marketplaces?</h3>
-        <p class="text-white/60">Yes. We can manage your listings and ads there, and help you add your own store when it makes sense.</p>
+        <?php foreach ($d2cFaqs as $faq): ?>
+        <h3 class="text-xl font-bold mt-8 mb-2"><?= htmlspecialchars($faq['q']) ?></h3>
+        <p class="text-white/60"><?= htmlspecialchars($faq['a']) ?><?php if ($faq['q'] === 'How do you measure success?'): ?> See <a href="/blog/break-even-roas-d2c-brands" class="text-[var(--electric-blue)] underline">how to calculate break-even ROAS</a>.<?php endif; ?></p>
+        <?php endforeach; ?>
     </div>
 </section>
 
