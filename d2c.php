@@ -100,6 +100,66 @@ include __DIR__ . '/app/views/header.php';
                 straight to their customers: D2C performance marketing, paid media and conversion work on your
                 store.</p>
         </div>
+        <div class="flex flex-wrap gap-4 -mt-16 mb-20">
+            <a href="/leadform" class="px-8 py-4 rounded-full bg-[var(--electric-blue)] text-black font-bold">Get a free audit</a>
+            <a href="https://wa.me/919585800776" target="_blank" rel="noopener" class="px-8 py-4 rounded-full border border-white/20 font-bold">WhatsApp us</a>
+        </div>
+        <div class="max-w-3xl mb-20">
+            <h2 class="text-3xl lg:text-4xl font-bold tracking-tighter mb-4">What does a D2C marketing agency do?</h2>
+            <p class="text-white/60 text-lg">A D2C marketing agency helps a brand sell directly to its customers. It works on positioning, the online store, ad creatives, Meta and Google campaigns, marketplace listings and search content, and judges results by sales, customer acquisition cost and profit per order, not by clicks alone.</p>
+        </div>
+        <h2 class="text-3xl lg:text-4xl font-bold tracking-tighter mb-8">Services</h2>
+        <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3 mb-20">
+            <div class="border border-white/10 rounded-2xl p-8">
+                <h3 class="text-xl font-bold mb-3">Brand and packaging</h3>
+                <p class="text-white/60 mb-4">Positioning, brand identity and packaging design, so buyers can tell why to choose you.</p>
+                <a href="/d2c-branding-service" class="text-[var(--electric-blue)] font-bold">D2C branding &rarr;</a>
+            </div>
+            <div class="border border-white/10 rounded-2xl p-8">
+                <h3 class="text-xl font-bold mb-3">Shopify store</h3>
+                <p class="text-white/60 mb-4">A new build or redesign, with checkout and speed work, so more visitors finish their order.</p>
+                <a href="/shopify-development" class="text-[var(--electric-blue)] font-bold">Shopify development &rarr;</a>
+            </div>
+            <div class="border border-white/10 rounded-2xl p-8">
+                <h3 class="text-xl font-bold mb-3">Creative and product shoots</h3>
+                <p class="text-white/60 mb-4">Ad concepts, product photos and video made for your ads and store.</p>
+                <a href="/commercial-shoot-service" class="text-[var(--electric-blue)] font-bold">Commercial shoots &rarr;</a>
+            </div>
+            <div class="border border-white/10 rounded-2xl p-8">
+                <h3 class="text-xl font-bold mb-3">Meta and Google ads</h3>
+                <p class="text-white/60 mb-4">Campaigns managed on margin and return on ad spend.</p>
+                <a href="/performance-marketing-service" class="text-[var(--electric-blue)] font-bold">Performance marketing &rarr;</a>
+            </div>
+            <div class="border border-white/10 rounded-2xl p-8">
+                <h3 class="text-xl font-bold mb-3">Marketplace management</h3>
+                <p class="text-white/60 mb-4">Amazon and Flipkart listings, account health and ads.</p>
+                <a href="/marketplace-management-service" class="text-[var(--electric-blue)] font-bold">Marketplace management &rarr;</a>
+            </div>
+            <div class="border border-white/10 rounded-2xl p-8">
+                <h3 class="text-xl font-bold mb-3">Content and SEO</h3>
+                <p class="text-white/60 mb-4">Articles and store pages that bring search visitors without paying for each click.</p>
+                <a href="/content-marketing-service" class="text-[var(--electric-blue)] font-bold">Content marketing &rarr;</a>
+            </div>
+        </div>
+        <h2 class="text-3xl lg:text-4xl font-bold tracking-tighter mb-8">How we work</h2>
+        <ol class="grid gap-6 md:grid-cols-2 lg:grid-cols-4 mb-24 list-none p-0">
+            <li class="border border-white/10 rounded-2xl p-8">
+                <h3 class="text-lg font-bold mb-3">1. Look at your numbers</h3>
+                <p class="text-white/60">Sales, ad spend, margin and returns, so we know what an order can afford to cost.</p>
+            </li>
+            <li class="border border-white/10 rounded-2xl p-8">
+                <h3 class="text-lg font-bold mb-3">2. Fix what loses buyers</h3>
+                <p class="text-white/60">Store, offer and tracking come before more ad spend.</p>
+            </li>
+            <li class="border border-white/10 rounded-2xl p-8">
+                <h3 class="text-lg font-bold mb-3">3. Test and scale</h3>
+                <p class="text-white/60">Try new creatives and audiences, and move budget to what stays profitable.</p>
+            </li>
+            <li class="border border-white/10 rounded-2xl p-8">
+                <h3 class="text-lg font-bold mb-3">4. Report plainly</h3>
+                <p class="text-white/60">What was spent, what it sold and what we change next.</p>
+            </li>
+        </ol>
         <div class="mb-20">
             <span
                 class="text-[var(--electric-blue)] font-bold tracking-[0.3em] text-[10px] uppercase mb-4 block">Quantifiable
@@ -560,6 +620,22 @@ include __DIR__ . '/app/views/header.php';
    TESTIMONIAL SECTION END
 ================================ -->
 
+
+<section class="py-24 px-6 lg:px-12 bg-[var(--navy-black)]">
+    <div class="max-w-3xl mx-auto">
+        <h2 class="text-3xl lg:text-4xl font-bold tracking-tighter mb-4">Who this is for</h2>
+        <p class="text-white/60 text-lg mb-16">Brands with their own product already on sale that want to grow online sales profitably.</p>
+        <h2 class="text-3xl lg:text-4xl font-bold tracking-tighter">Questions</h2>
+        <h3 class="text-xl font-bold mt-8 mb-2">How is D2C marketing different from ordinary digital marketing?</h3>
+        <p class="text-white/60">You sell to the buyer yourself, so ads, store, delivery experience and repeat purchases all affect profit and have to be planned together.</p>
+        <h3 class="text-xl font-bold mt-8 mb-2">Do I need all six services?</h3>
+        <p class="text-white/60">No. Start with the area that is holding sales back.</p>
+        <h3 class="text-xl font-bold mt-8 mb-2">How do you measure success?</h3>
+        <p class="text-white/60">By sales, customer acquisition cost and what remains after product, shipping, payment and return costs. See <a href="/blog/break-even-roas-d2c-brands" class="text-[var(--electric-blue)] underline">how to calculate break-even ROAS</a>.</p>
+        <h3 class="text-xl font-bold mt-8 mb-2">Can you help if I sell only on marketplaces?</h3>
+        <p class="text-white/60">Yes. We can manage your listings and ads there, and help you add your own store when it makes sense.</p>
+    </div>
+</section>
 
 <?php include __DIR__ . '/app/views/enquiry-block.php'; ?>
 <?php include __DIR__ . '/app/views/footer.php'; ?>
