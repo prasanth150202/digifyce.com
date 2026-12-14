@@ -1,6 +1,6 @@
 <?php
-$pageTitle = 'D2C Marketing Service – Scale Direct-to-Consumer Brands';
-$pageDescription = 'Digifyce drives D2C growth with performance marketing, paid media strategies, and conversion optimization for scalable brand success.';
+$pageTitle = 'D2C Marketing Agency in India | Digifyce';
+$pageDescription = 'D2C marketing agency in India for direct-to-consumer brands: D2C performance marketing, paid media, store conversion and growth strategy. Talk to Digifyce.';
 include __DIR__ . '/app/views/header.php';
 ?>
 
@@ -93,12 +93,19 @@ include __DIR__ . '/app/views/header.php';
 
 <section class="py-32 px-6 lg:px-12 bg-[var(--navy-black)]">
     <div class="max-w-[1600px] mx-auto">
+        <div class="mb-24">
+            <h1 class="text-5xl lg:text-7xl font-bold leading-[0.9] tracking-tighter mb-8">D2C Marketing Agency for
+                Indian Brands</h1>
+            <p class="text-white/60 max-w-2xl text-lg">We are a direct-to-consumer marketing agency for brands that sell
+                straight to their customers: D2C performance marketing, paid media and conversion work on your
+                store.</p>
+        </div>
         <div class="mb-20">
             <span
                 class="text-[var(--electric-blue)] font-bold tracking-[0.3em] text-[10px] uppercase mb-4 block">Quantifiable
                 Comparison</span>
-            <h1 class="text-6xl lg:text-8xl font-bold leading-[0.85] tracking-tighter mb-8">Industry Verticals &amp;
-                Performance Benchmarks</h1>
+            <h2 class="text-4xl lg:text-6xl font-bold leading-[0.9] tracking-tighter mb-8">Industry Verticals &amp;
+                Performance Benchmarks</h2>
             <p class="text-white/40 max-w-2xl text-lg">A multi-level analysis comparing standard agency performance
                 against Digifyce's engineered approach.</p>
         </div>
