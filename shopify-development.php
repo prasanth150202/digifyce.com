@@ -150,7 +150,7 @@ $sdWork = array_values(array_filter(
 
 $sdFaqHeading = 'Frequently Asked Question';
 $sdFaqs = [
-    ['q' => 'How much does Shopify development cost in India?',                         'a' => 'Indian market rates for Shopify development typically range from around ₹20,000 for a basic store setup to ₹3,00,000 or more for a custom, feature-rich build, depending on theme complexity, integrations, and migration scope. The exact number depends on your specific requirements, so get a custom quote for an accurate figure.'],
+    ['q' => 'How much does Shopify development cost in India?',                         'a' => 'Indian market rates for Shopify development typically run from about ₹50,000 for a basic theme-based store to ₹6 lakh or more for an advanced custom build, and higher for Shopify Plus or headless projects. The price depends on design, features, integrations and how much data you need to move. These are market ranges, not our prices, so get a custom quote for an accurate figure.'],
     ['q' => 'Can you migrate our existing store to Shopify without losing SEO rankings?', 'a' => 'Yes. Migrations include 301 redirect mapping from your old URLs, metadata and structured data carryover, and a post-launch monitoring window to catch any indexing issues early.'],
     ['q' => 'Do we need Shopify Plus, or is standard Shopify enough?',                  'a' => 'Standard Shopify covers most growing D2C brands. Shopify Plus tends to become worth it once you are approaching $1M or more in annual revenue, or earlier if you need B2B or wholesale checkout, multiple expansion stores, or custom checkout scripting. We can help assess which fits your stage.'],
     ['q' => 'How long does a typical Shopify project take?',                            'a' => 'A standard custom store build launches in 7 days from discovery to go live. Migrations and Shopify Plus builds take longer depending on data volume and integration complexity. We scope a firm timeline during discovery.'],
@@ -1733,7 +1733,7 @@ include __DIR__ . '/app/views/header.php';
 						<h3><?= sd_e($faq['q']) ?></h3>
 						<span class="sd-faq-icon" aria-hidden="true"></span>
 					</summary>
-					<div class="sd-faq-body"><p><?= sd_e($faq['a']) ?></p></div>
+					<div class="sd-faq-body"><p><?= sd_e($faq['a']) ?><?php if (strpos($faq['q'], 'How much does Shopify development cost') === 0): ?> See the full <a href="/blog/shopify-development-cost-india" style="text-decoration:underline;">Shopify development cost guide for India</a>.<?php endif; ?></p></div>
 				</details>
 				<?php endforeach; ?>
 			</div>
