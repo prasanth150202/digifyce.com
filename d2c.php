@@ -634,8 +634,18 @@ include __DIR__ . '/app/views/header.php';
 
 <section class="py-24 px-6 lg:px-12 bg-[var(--navy-black)]">
     <div class="max-w-3xl mx-auto">
+        <h2 class="text-3xl lg:text-4xl font-bold tracking-tighter mb-4">Why D2C brands stop growing</h2>
+        <p class="text-white/60 text-lg mb-6">Most D2C brands that stall have one of these problems. Each one is a separate fix, so we start by finding which it is.</p>
+        <ul style="list-style:disc; padding-left:1.25rem; line-height:1.8; margin-bottom:4rem;" class="text-white/60 text-lg">
+            <li>Ad spend rises but each order costs more than it earns, because nobody has worked out what an order can afford to cost. See <a href="/performance-marketing-service" class="text-[var(--electric-blue)] underline">performance marketing</a>.</li>
+            <li>Visitors arrive but do not buy, because the store is slow, the offer is unclear or checkout loses people. See <a href="/shopify-development" class="text-[var(--electric-blue)] underline">Shopify development</a>.</li>
+            <li>Ads look like everyone else's, so they are skipped. See <a href="/creative-development" class="text-[var(--electric-blue)] underline">creative development</a> and <a href="/commercial-shoot-service" class="text-[var(--electric-blue)] underline">commercial shoots</a>.</li>
+            <li>The brand does not say why to choose it over a cheaper product. See <a href="/d2c-branding-service" class="text-[var(--electric-blue)] underline">D2C branding</a>.</li>
+            <li>All sales depend on paid ads, with no search or marketplace traffic behind them. See <a href="/marketplace-management-service" class="text-[var(--electric-blue)] underline">marketplace management</a> and <a href="/content-marketing-service" class="text-[var(--electric-blue)] underline">content marketing</a>.</li>
+        </ul>
         <h2 class="text-3xl lg:text-4xl font-bold tracking-tighter mb-4">Who this is for</h2>
-        <p class="text-white/60 text-lg mb-16">Brands with their own product already on sale that want to grow online sales profitably.</p>
+        <p class="text-white/60 text-lg mb-6">Brands with their own product already on sale that want to grow online sales profitably.</p>
+        <p class="text-white/60 text-lg mb-16">It is a good fit if you already have sales and want them to cost less to win. If you have not launched a product yet, start with <a href="/d2c-branding-service" class="text-[var(--electric-blue)] underline">branding</a> and a store, and bring in ads once there is something to sell.</p>
         <h2 class="text-3xl lg:text-4xl font-bold tracking-tighter">Questions</h2>
         <?php foreach ($d2cFaqs as $faq): ?>
         <h3 class="text-xl font-bold mt-8 mb-2"><?= htmlspecialchars($faq['q']) ?></h3>
