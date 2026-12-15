@@ -30,7 +30,7 @@ foreach ($mk_svc_cards_raw as $_c) { $mk_svc_cards[$_c['service_block_id']][] = 
 $mk_faqs = [
     ['q' => 'What does marketplace management include?', 'a' => 'Marketplace management covers listing optimization, marketplace SEO, ads, and ongoing account management across platforms like Amazon and Flipkart, built as a complete system rather than a one-off listing setup.'],
     ['q' => 'How much does marketplace management cost in India?', 'a' => 'Costs depend on the number of marketplaces and SKUs involved, and whether ad management is included. Get a custom quote based on your specific setup for an accurate figure.'],
-    ['q' => 'Which marketplaces do you manage?', 'a' => 'We manage brands on Amazon, Flipkart, and other leading online marketplaces, with a consistent approach to listings, SEO, and ads across each platform.'],
+    ['q' => 'Which marketplaces do you manage?', 'a' => 'We manage brands on Amazon, Flipkart, Myntra and Meesho, with the same approach to listings, SEO and ads on each platform, adjusted to how that marketplace ranks and shows products. Tell us which marketplace you sell on or plan to join and we will confirm the scope.'],
     ['q' => 'How do you improve marketplace visibility and sales?', 'a' => 'Through a combination of listing optimization, marketplace-specific SEO, and paid ads, tuned to how each platform actually ranks and surfaces products, rather than treating every marketplace the same way.'],
     ['q' => 'Do you handle marketplace ads as well as organic listing work?', 'a' => 'Yes, marketplace ads are managed alongside listing optimization and SEO, so paid and organic visibility work together instead of competing for the same budget conversations.'],
 ];
@@ -864,6 +864,20 @@ include __DIR__ . '/app/views/header.php';
   <div style="max-width:48rem; margin:0 auto;">
     <h2 style="font-size:clamp(1.5rem,3vw,2.25rem); font-weight:800; line-height:1.2; margin:0 0 1.25rem; color:#fff;">What does marketplace management include for Amazon and Flipkart?</h2>
     <p style="font-size:1.05rem; line-height:1.7; margin:0; color:rgba(255,255,255,.75);">Marketplace management is the day-to-day running of a brand's Amazon and Flipkart accounts. It covers product listings and images, keyword research, pricing, inventory, account health and sponsored ads. The aim is to help the right buyers find your products, convert more of them and avoid stock-outs that lower your rank.</p>
+  </div>
+</section>
+
+<section style="padding:0 1.5rem 4rem; background:#05070a; color:#fff; position:relative; z-index:30;">
+  <div style="max-width:48rem; margin:0 auto;">
+    <h2 style="font-size:clamp(1.5rem,3vw,2.25rem); font-weight:800; line-height:1.2; margin:0 0 1.25rem; color:#fff; text-align:center;">What we handle on each marketplace</h2>
+    <p style="font-size:1.05rem; line-height:1.7; margin:0 0 1rem; color:rgba(255,255,255,.75);">Each marketplace ranks and shows products differently, so we plan the work for each one separately.</p>
+    <ul style="font-size:1.05rem; line-height:1.8; margin:0 0 1rem; padding-left:1.25rem; color:rgba(255,255,255,.75); list-style:disc;">
+      <li><strong>Amazon:</strong> listing titles, bullets and images, keyword research, sponsored ads, pricing, inventory and account health.</li>
+      <li><strong>Flipkart:</strong> catalogue and listing quality, pricing and offers, inventory, ads and account health.</li>
+      <li><strong>Myntra:</strong> product catalogue and attributes, images, pricing and stock for fashion and lifestyle brands.</li>
+      <li><strong>Meesho:</strong> catalogue setup, pricing, stock and order handling.</li>
+    </ul>
+    <p style="font-size:1.05rem; line-height:1.7; margin:0; color:rgba(255,255,255,.75);">Selling on a marketplace we have not listed here? <a href="<?= htmlspecialchars($appUrl ?? '') ?>/leadform" style="color:#60a5fa; text-decoration:underline;">Tell us which one</a> and we will confirm whether we can run it.</p>
   </div>
 </section>
 

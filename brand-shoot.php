@@ -26,7 +26,9 @@ $cs_cta      = $_pdo->query("SELECT * FROM cs_cta WHERE id=1")->fetch(PDO::FETCH
 
 $cs_faqs = [
     ['q' => 'What is included in a commercial shoot?', 'a' => 'Commercial shoot services cover product photography, ad films, brand storytelling, and social reels, planned and shot to be performance-ready rather than purely aesthetic, so the output is built to drive trust and conversions, not just look good.'],
-    ['q' => 'How much does a commercial shoot cost in India?', 'a' => 'Costs vary by format, product photography, ad films, and social reels each have different production scope. Get a custom quote based on what you need for an accurate figure.'],
+    ['q' => 'How much does a commercial shoot cost in India?', 'a' => 'There is no single price, because every product and brand is different. The cost depends on the number of products or scenes, the formats you need (photos, short videos, reels or an ad film), the styling and props, the platforms and number of versions, and the timeline. Our sales team scopes each shoot after a short discovery call, so you get a quote that matches your brief.'],
+    ['q' => 'What do you need from me to quote a shoot?', 'a' => 'The products or scenes you want shot, the formats and platforms the content is for (website, ads, marketplace listings or social), how you plan to use it, and your deadline. A short brief is enough to start; we plan the shot list with you during discovery.'],
+    ['q' => 'Do you edit the files and prepare them for each platform?', 'a' => 'Yes. Every shoot follows the same steps: discovery, creative planning, production, editing, and delivery. The final assets are edited and prepared for the places you will use them, such as your website, ads, marketplace listings and social channels.'],
     ['q' => 'Do you handle both product photography and video content?', 'a' => 'Yes, the same team covers still product photography, ad films, and short-form social reels, so visual content stays consistent across formats instead of looking like separate vendors did each piece.'],
     ['q' => 'How long does a shoot take from booking to delivery?', 'a' => 'Timeline depends on the number of products or scenes and the formats needed. We scope a firm timeline during discovery based on your specific shot list.'],
     ['q' => 'Can the content be used across multiple platforms?', 'a' => 'Yes, shoots are planned with multiple formats and platforms in mind, so the same shoot day produces assets usable across your website, ads, and social channels rather than one-off content for a single placement.'],
@@ -834,6 +836,21 @@ include __DIR__ . '/app/views/header.php';
   </div>
 </section>
 
+
+<section style="padding:0 1.5rem 4rem; background:#05070a; color:#fff; position:relative; z-index:30;">
+  <div style="max-width:48rem; margin:0 auto;">
+    <h2 style="font-size:clamp(1.5rem,3vw,2.25rem); font-weight:800; line-height:1.2; margin:0 0 1.25rem; color:#fff; text-align:center;">What decides the cost of a commercial shoot?</h2>
+    <p style="font-size:1.05rem; line-height:1.7; margin:0 0 1rem; color:rgba(255,255,255,.75);">There is no single price for a commercial shoot, because every brand and product is different. The cost depends on:</p>
+    <ul style="font-size:1.05rem; line-height:1.8; margin:0 0 1rem; padding-left:1.25rem; color:rgba(255,255,255,.75); list-style:disc;">
+      <li>The number of products or scenes</li>
+      <li>The formats you need: photos, short videos, reels or an ad film</li>
+      <li>The styling and props, and whether people appear on camera</li>
+      <li>The platforms the content is for, and how many versions you need</li>
+      <li>Your timeline</li>
+    </ul>
+    <p style="font-size:1.05rem; line-height:1.7; margin:0; color:rgba(255,255,255,.75);">Our sales team scopes each shoot after a short discovery call, so the quote matches your brief. <a href="<?= htmlspecialchars($appUrl ?? '') ?>/leadform" style="color:#60a5fa; text-decoration:underline;">Share your brief</a> to get it.</p>
+  </div>
+</section>
 
 	<!-- Scrolling photo shoot -->
 	<div class="mb-4 sm:mb-8 lg:mb-12 text-center mt-10 sm:mt-20">
