@@ -743,7 +743,7 @@ include __DIR__ . '/app/views/header.php';
                 <?= htmlspecialchars($ct_hero['hero_sub'] ?? 'We deliver semantic, SEO-focused, and engaging digital content that turns casual visitors into converted loyalists.') ?>
             </p>
             <div class="flex flex-wrap items-center gap-4">
-                <a href="<?= htmlspecialchars($ct_hero['btn1_url'] ?? 'leadform.php') ?>"
+                <a href="<?= htmlspecialchars($ct_hero['btn1_url'] ?? 'leadform') ?>"
                     class="cta-primary inline-flex items-center gap-3 px-8 py-4 bg-blue-600 hover:bg-blue-500 text-white rounded-full font-bold text-lg transition-colors shadow-[0_0_30px_rgba(59,130,246,0.25)]">
                     <?= htmlspecialchars($ct_hero['btn1_label'] ?? "Let's Create Together") ?>
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -751,7 +751,7 @@ include __DIR__ . '/app/views/header.php';
                             d="M14 5l7 7m0 0l-7 7m7-7H3" />
                     </svg>
                 </a>
-                <a href="<?= htmlspecialchars($ct_hero['btn2_url'] ?? 'blog_list.php') ?>"
+                <a href="<?= htmlspecialchars($ct_hero['btn2_url'] ?? 'blog_list') ?>"
                     class="cta-secondary inline-flex items-center gap-3 px-8 py-4 rounded-full border border-white/10 text-slate-200 hover:border-teal-400/40 hover:text-white transition-colors">
                     <?= htmlspecialchars($ct_hero['btn2_label'] ?? 'Explore Insights') ?>
                 </a>
@@ -998,7 +998,7 @@ include __DIR__ . '/app/views/header.php';
                     <?= htmlspecialchars($ct_sh['why']['extra_text'] ?? 'We do not just create content, we create growth through content.') ?>
                 </p>
                 <div class="mt-8">
-                    <a href="<?= htmlspecialchars($ct_sh['why']['btn_url'] ?? 'leadform.php') ?>" class="btn btn-white">
+                    <a href="<?= htmlspecialchars($ct_sh['why']['btn_url'] ?? 'leadform') ?>" class="btn btn-white">
                         <?= htmlspecialchars($ct_sh['why']['btn_label'] ?? 'Create Growth Today') ?>
                         <span class="material-symbols-outlined text-base">arrow_forward</span>
                     </a>
@@ -1052,7 +1052,7 @@ include __DIR__ . '/app/views/header.php';
     <div class="cta-inner" data-reveal>
         <h2><?= htmlspecialchars($ct_cta['heading'] ?? 'Ready to Build a Content System That Scales?') ?></h2>
         <p><?= htmlspecialchars($ct_cta['description'] ?? 'Your audience is already searching for solutions. We help ensure they find you first, trust you immediately, and convert flawlessly.') ?></p>
-        <a href="<?= htmlspecialchars($ct_cta['btn_url'] ?? 'leadform.php') ?>" class="btn btn-white" style="font-size:1rem;padding:18px 44px;">
+        <a href="<?= htmlspecialchars($ct_cta['btn_url'] ?? 'leadform') ?>" class="btn btn-white" style="font-size:1rem;padding:18px 44px;">
             <?= htmlspecialchars($ct_cta['btn_label'] ?? 'Start Your Content Strategy') ?>
             <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />

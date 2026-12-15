@@ -685,7 +685,7 @@ include __DIR__ . '/app/views/header.php';
                     <?= htmlspecialchars($mk_hero['hero_sub'] ?? 'Selling requires more than just product uploads. We provide complete listing optimization, SEO, account management and advertising to achieve profitable long-term growth.') ?>
                 </p>
 
-                <a href="<?= htmlspecialchars($mk_hero['btn_url'] ?? 'leadform.php') ?>"
+                <a href="<?= htmlspecialchars($mk_hero['btn_url'] ?? 'leadform') ?>"
                     class="hero-btn relative z-50 inline-flex items-center gap-4 px-8 py-4 bg-[var(--electric-blue)] text-white font-bold text-lg uppercase tracking-widest rounded-full hover:bg-blue-600 transition-[transform,background-color,box-shadow] hover:scale-105 hover:shadow-[0_0_30px_rgba(0,102,255,0.4)] cursor-pointer">
                     <?= htmlspecialchars($mk_hero['btn_label'] ?? "Let's Grow Your Sales") ?>
                     <span

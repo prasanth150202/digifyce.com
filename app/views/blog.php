@@ -395,6 +395,13 @@ include __DIR__ . '/header.php';
                 <?php echo $blog['content']; ?>
             </div>
 
+            <p class="blog-content text-slate-300 leading-relaxed mt-8">
+                Related service:
+                <?php foreach ($serviceLinks as $i => [$href, $label]): ?>
+                    <?= $i ? ' &middot; ' : '' ?><a href="<?= htmlspecialchars($appUrl . $href) ?>"><?= htmlspecialchars($label) ?></a>
+                <?php endforeach; ?>
+            </p>
+
             <div class="mt-24 pt-12 border-t border-white/10 flex items-center justify-between flex-wrap gap-4">
                 <div class="flex gap-4">
                     <span class="text-slate-500 text-xs font-bold uppercase tracking-widest">Filed under:</span>

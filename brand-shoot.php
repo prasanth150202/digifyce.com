@@ -790,7 +790,7 @@ include __DIR__ . '/app/views/header.php';
 					</h1>
 					<p class="hero-copy mt-5"><?= htmlspecialchars($cs_hero['hero_copy'] ?? '') ?></p>
 					<div class="cta-row">
-						<a href="<?= htmlspecialchars($cs_hero['btn1_url'] ?? 'leadform.php') ?>"
+						<a href="<?= htmlspecialchars($cs_hero['btn1_url'] ?? 'leadform') ?>"
 							class="btn-modern btn-primary relative z-50 transition-[transform,box-shadow,background-color] duration-300 cursor-pointer">
 							<?= htmlspecialchars($cs_hero['btn1_label'] ?? "Let's Shoot Content That Sells") ?>
 							<span class="material-symbols-outlined text-base">arrow_forward</span>
@@ -1021,7 +1021,7 @@ include __DIR__ . '/app/views/header.php';
 				</div>
 				<?php endif; ?>
 				<div class="mt-8">
-					<a href="<?= htmlspecialchars($cs_sh['why_choose']['btn_url'] ?? $cs_hero['btn1_url'] ?? 'leadform.php') ?>"
+					<a href="<?= htmlspecialchars($cs_sh['why_choose']['btn_url'] ?? $cs_hero['btn1_url'] ?? 'leadform') ?>"
 						class="btn-modern btn-primary relative z-50 transition-[transform,box-shadow,background-color] duration-300 cursor-pointer">
 						<?= htmlspecialchars($cs_sh['why_choose']['btn_label'] ?? 'Start Your Brand Shoot') ?>
 						<span class="material-symbols-outlined text-base">arrow_forward</span>
@@ -1065,7 +1065,7 @@ include __DIR__ . '/app/views/header.php';
 				<h2><?= htmlspecialchars($cs_cta['heading'] ?? 'Book Your Brand Shoot Today') ?></h2>
 				<p class="section-copy mt-4 mx-auto"><?= htmlspecialchars($cs_cta['description'] ?? '') ?></p>
 				<div style="margin-top:1.4rem;display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
-					<a href="<?= htmlspecialchars($cs_cta['btn1_url'] ?? 'leadform.php') ?>" class="btn-white">
+					<a href="<?= htmlspecialchars($cs_cta['btn1_url'] ?? 'leadform') ?>" class="btn-white">
 						<?= htmlspecialchars($cs_cta['btn1_label'] ?? 'Book Your Brand Shoot Today') ?>
 						<svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24">
 							<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />

@@ -51,7 +51,11 @@ if ($navCtaHref !== '') {
     $isAnchor = strpos($navCtaHref, '#') === 0;
     if ($isExternal) {
         $navCtaTarget = ' target="_blank"';
-    } elseif (!$isAnchor) {
+    }
+    if (!$isAnchor && (!$isExternal || strpos($navCtaHref, $appUrl . '/') === 0)) {
+        $navCtaHref = preg_replace('#\.php(?=$|[?\#])#i', '', $navCtaHref);
+    }
+    if (!$isExternal && !$isAnchor) {
         if (strpos($navCtaHref, '/') === 0) {
             $navCtaHref = $appUrl . $navCtaHref;
         } else {
@@ -103,6 +107,7 @@ if ($navCtaHref !== '') {
     <meta property="og:site_name" content="Digifyce"/>
     <meta name="twitter:title" content="<?= htmlspecialchars($pageTitle) ?>"/>
     <meta name="twitter:description" content="<?= htmlspecialchars($pageDescription) ?>"/>
+    <?php $ogImage = !empty($ogImage) ? $ogImage : $appUrl . '/public/assets/site/og-default.png'; ?>
     <?php if (!empty($ogImage)): ?>
     <meta property="og:type" content="<?= htmlspecialchars($ogType ?? 'website') ?>"/>
     <meta property="og:url" content="<?= htmlspecialchars($canonicalUrl) ?>"/>

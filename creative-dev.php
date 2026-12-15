@@ -1587,7 +1587,7 @@ include __DIR__ . '/app/views/header.php';
       </h1>
       <p class="hero-sub"><?= htmlspecialchars($cd_hero['hero_sub'] ?? '') ?></p>
       <div class="hero-actions">
-        <a href="<?= htmlspecialchars($cd_hero['btn1_url'] ?? 'leadform.php') ?>" class="btn btn-solid">
+        <a href="<?= htmlspecialchars($cd_hero['btn1_url'] ?? 'leadform') ?>" class="btn btn-solid">
           <?= htmlspecialchars($cd_hero['btn1_label'] ?? 'Create Designs That Converts') ?>
           <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3" />
@@ -2221,7 +2221,7 @@ include __DIR__ . '/app/views/header.php';
         <?= htmlspecialchars($cd_sh['why']['sub_text'] ?? 'At Digifyce, we value our clients by creating visuals that drive real business impact. By combining graphic design and video editing under one system, we ensure your creative assets are built for performance and scale.') ?>
       </p>
       <div>
-        <a href="<?= htmlspecialchars($cd_sh['why']['btn_url'] ?? 'leadform.php') ?>" class="btn btn-solid">
+        <a href="<?= htmlspecialchars($cd_sh['why']['btn_url'] ?? 'leadform') ?>" class="btn btn-solid">
           <?= htmlspecialchars($cd_sh['why']['btn_label'] ?? 'Scale Your Creatives Today') ?>
           <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3" />
@@ -2266,7 +2266,7 @@ include __DIR__ . '/app/views/header.php';
   <div class="cta-inner rv">
     <h2><?= htmlspecialchars($cd_cta['heading'] ?? 'Lets Build Creative Assets That Perform.') ?></h2>
     <p><?= htmlspecialchars($cd_cta['description'] ?? '') ?></p>
-    <a href="<?= htmlspecialchars($cd_cta['btn_url'] ?? 'leadform.php') ?>" class="btn btn-white"
+    <a href="<?= htmlspecialchars($cd_cta['btn_url'] ?? 'leadform') ?>" class="btn btn-white"
       style="font-size:1rem;padding:18px 44px;">
       <?= htmlspecialchars($cd_cta['btn_label'] ?? 'Start Your Creative Journey with Digifyce') ?>
       <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">

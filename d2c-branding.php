@@ -1611,7 +1611,7 @@ include __DIR__ . '/app/views/header.php';
       <div>
         <p class="hero-sub"><?= htmlspecialchars($hero['sub_description'] ?? 'In today\'s competitive D2C market, branding is more than just design, it builds trust, shapes customer perception and drives buying decisions.') ?></p>
         <div style="display:flex;gap:1rem;flex-wrap:wrap;margin-top:2rem;">
-          <a href="<?= htmlspecialchars($hero['btn1_url'] ?? 'leadform.php') ?>"
+          <a href="<?= htmlspecialchars($hero['btn1_url'] ?? 'leadform') ?>"
             class="btn btn-solid relative z-50 transition-[transform,box-shadow,background-color] duration-300 cursor-pointer">
             <?= htmlspecialchars($hero['btn1_label'] ?? "Let's Build Your Brand for Growth") ?>
             <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -1771,7 +1771,7 @@ $_mq_str = implode(' <span class="mq-sep">◆</span> ', array_map('htmlspecialch
               <div class="process-inline-cta"
                 style="display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding-top: 0;">
                 <p><?= htmlspecialchars($d2c_sh['process_cta']['sub_text'] ?? 'Speak with our team and get a tailored D2C branding roadmap.') ?></p>
-                <a href="<?= htmlspecialchars($d2c_sh['process_cta']['btn_url'] ?? 'leadform.php') ?>" class="btn btn-solid" style="margin-top: 0;">
+                <a href="<?= htmlspecialchars($d2c_sh['process_cta']['btn_url'] ?? 'leadform') ?>" class="btn btn-solid" style="margin-top: 0;">
                   <?= htmlspecialchars($d2c_sh['process_cta']['btn_label'] ?? 'Ready to turn this process into growth') ?>
                   <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
@@ -1829,7 +1829,7 @@ $_mq_str = implode(' <span class="mq-sep">◆</span> ', array_map('htmlspecialch
       <div class="why-left" data-reveal="left">
         <h3><?= htmlspecialchars($d2c_sh['why']['heading'] ?? 'Why Choose Digifyce') ?></h3>
         <p><?= htmlspecialchars($d2c_sh['why']['sub_text'] ?? 'At Digifyce, we value our clients and understand that D2C brands require a specialized approach. We work as a growth partner, helping you build a brand that is ready to scale in the Indian market.') ?></p>
-        <a href="<?= htmlspecialchars($d2c_sh['why']['btn_url'] ?? 'leadform.php') ?>" class="btn btn-solid" style="margin-top:.5rem;">
+        <a href="<?= htmlspecialchars($d2c_sh['why']['btn_url'] ?? 'leadform') ?>" class="btn btn-solid" style="margin-top:.5rem;">
           <?= htmlspecialchars($d2c_sh['why']['btn_label'] ?? 'Start Your Brand Journey') ?>
           <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
@@ -1888,7 +1888,7 @@ $_mq_str = implode(' <span class="mq-sep">◆</span> ', array_map('htmlspecialch
     <div class="cta-inner" data-reveal>
       <h2><?= nl2br(htmlspecialchars($cta['heading'] ?? 'Build a Brand That Stands Out and Scales')) ?></h2>
       <p><?= htmlspecialchars($cta['description'] ?? 'Your brand is one of your most valuable assets. Let\'s create something clear, consistent, and built for long-term growth.') ?></p>
-      <a href="<?= htmlspecialchars($cta['btn_url'] ?? 'leadform.php') ?>" class="btn btn-white" style="font-size:1rem;padding:18px 44px;">
+      <a href="<?= htmlspecialchars($cta['btn_url'] ?? 'leadform') ?>" class="btn btn-white" style="font-size:1rem;padding:18px 44px;">
         <?= htmlspecialchars($cta['btn_label'] ?? 'Get Started with Digifyce Today') ?>
         <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />

@@ -21,9 +21,16 @@ include __DIR__ . '/app/views/header.php';
 <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
 
 <main class="bg-background-dark" id="products-main">
-  <div class="animate-pulse p-24 text-center">
-    <div class="h-12 bg-white/5 rounded w-1/2 mx-auto mb-4"></div>
-    <div class="h-6 bg-white/5 rounded w-1/3 mx-auto"></div>
+<?php
+  try {
+      $heroRow = $_seoPdo->query('SELECT headline_main, headline_highlight, description FROM products_hero WHERE id=1')->fetch(PDO::FETCH_ASSOC);
+  } catch (Exception $e) {
+      $heroRow = false;
+  }
+?>
+  <div class="p-24 text-center">
+    <h1 class="text-5xl font-black text-white uppercase tracking-tight"><?= htmlspecialchars($heroRow ? trim($heroRow['headline_main'] . ' ' . $heroRow['headline_highlight']) : 'Growth Marketing Products') ?></h1>
+    <p class="text-slate-400 mt-6 text-lg max-w-2xl mx-auto"><?= htmlspecialchars($heroRow['description'] ?? '') ?></p>
   </div>
 </main>
 

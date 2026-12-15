@@ -653,7 +653,7 @@ include __DIR__ . '/app/views/header.php';
                 <?= htmlspecialchars($ec_hero['hero_sub'] ?? 'We build high-performing, conversion-focused e-commerce systems that turn traffic into revenue.') ?>
             </p>
 
-            <a href="<?= htmlspecialchars($ec_hero['btn_url'] ?? 'leadform.php') ?>"
+            <a href="<?= htmlspecialchars($ec_hero['btn_url'] ?? 'leadform') ?>"
                 class="hero-btn relative z-50 inline-flex items-center gap-4 px-10 py-5 bg-white text-black font-bold text-lg uppercase tracking-widest rounded-full hover:scale-105 transition-[transform,box-shadow,background-color] duration-300 cursor-pointer">
                 <?= htmlspecialchars($ec_hero['btn_label'] ?? 'Get Ready For Growth') ?>
                 <span class="material-symbols-outlined bg-black text-white rounded-full p-2 px-4 text-sm">arrow_forward</span>
@@ -844,7 +844,7 @@ include __DIR__ . '/app/views/header.php';
                         <?= htmlspecialchars($ecom_sh['why']['extra_text'] ?? 'We do not just build stores, we build sales engines.') ?>
                     </p>
                     <div class="mt-8">
-                        <a href="<?= htmlspecialchars($ecom_sh['why']['btn_url'] ?? 'leadform.php') ?>" class="btn-white">
+                        <a href="<?= htmlspecialchars($ecom_sh['why']['btn_url'] ?? 'leadform') ?>" class="btn-white">
                             <?= htmlspecialchars($ecom_sh['why']['btn_label'] ?? 'Build Your Sales Engine') ?>
                             <span class="material-symbols-outlined text-base">arrow_forward</span>
                         </a>
@@ -926,7 +926,7 @@ include __DIR__ . '/app/views/header.php';
                 <p class="text-xl text-slate-400 mb-8"><?= htmlspecialchars($ec_cta['description'] ?? 'Your online store should be your strongest sales channel—not your biggest limitation.') ?></p>
 
                 <div class="max-w-[640px] mx-auto" style="margin-top:1.25rem;">
-                    <a href="<?= htmlspecialchars($ec_cta['btn_url'] ?? 'leadform.php') ?>"
+                    <a href="<?= htmlspecialchars($ec_cta['btn_url'] ?? 'leadform') ?>"
                         class="btn-white w-full inline-flex items-center justify-center gap-4 px-10 py-5 text-lg uppercase tracking-widest rounded-xl">
                         <?= htmlspecialchars($ec_cta['btn_label'] ?? 'Build Your Store Today') ?>
                         <span class="material-symbols-outlined">arrow_forward</span>

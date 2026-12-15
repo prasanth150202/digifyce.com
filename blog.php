@@ -55,9 +55,11 @@ $blog['tags'] = $tagsStmt->fetchAll(PDO::FETCH_ASSOC);
 $pageTitle = $blog['meta_title'] ?: ($blog['title'] . ' | Digifyce');
 $pageDescription = $blog['meta_description'] ?: (substr(strip_tags($blog['excerpt'] ?? $blog['content']), 0, 160));
 
-// Get 3 related posts — same category first, filled with recent others
-$relatedStmt = $pdo->prepare('SELECT b.id, b.title, b.slug, b.featured_image, c.name as category_name FROM blogs b LEFT JOIN blog_categories c ON b.category_id = c.id WHERE b.id != ? AND b.status = "published" ORDER BY (b.category_id = ?) DESC, b.published_at DESC LIMIT 3');
-$relatedStmt->execute([$blog['id'], $blog['category_id']]);
+// Get 3 related posts: the next ones after this post in its category, wrapping
+// round to the start, filled with others. Picking "newest 3" left older posts
+// with no link from any article.
+$relatedStmt = $pdo->prepare('SELECT b.id, b.title, b.slug, b.featured_image, c.name as category_name FROM blogs b LEFT JOIN blog_categories c ON b.category_id = c.id WHERE b.id != ? AND b.status = "published" ORDER BY (b.category_id = ?) DESC, (b.id > ?) DESC, b.id ASC LIMIT 3');
+$relatedStmt->execute([$blog['id'], $blog['category_id'], $blog['id']]);
 $relatedBlogs = $relatedStmt->fetchAll(PDO::FETCH_ASSOC);
 
 // Increment view count
@@ -73,5 +75,30 @@ $canonicalUrl = $appUrl . '/blog/' . rawurlencode($blog['slug']);
 // Share-card image + type (read by header.php); same file the BlogPosting schema uses.
 $ogType = 'article';
 $ogImage = !empty($blog['featured_image']) ? $appUrl . '/storage/uploads/' . rawurlencode($blog['featured_image']) : '';
+
+// Old post bodies link to "../../blog.php?slug=x" and "../../page.php", which redirect.
+$blog['content'] = preg_replace(
+    ['#href="(?:\.\./)+blog\.php\?slug=([A-Za-z0-9_-]+)"#', '#href="(?:\.\./)+([A-Za-z0-9_-]+)\.php"#'],
+    ['href="' . $appUrl . '/blog/$1"', 'href="' . $appUrl . '/$1"'],
+    $blog['content']
+);
+
+// Up to two service pages that match the post's topic (first matches win).
+$serviceRules = [
+    'shopify' => ['/shopify-development', 'Shopify development company in India'],
+    '(performance|roas|cac|ads?|retargeting|ctr)\b' => ['/performance-marketing-service', 'Performance marketing agency'],
+    '(leads?)\b' => ['/lead_generations', 'Lead generation services'],
+    'branding|brand identity|brand-identity|packaging|position' => ['/d2c-branding-service', 'D2C branding agency'],
+    'd2c' => ['/d2c', 'D2C marketing agency'],
+    'e-?commerce|conversion|cart' => ['/e-commerce-marketing-service', 'E-commerce marketing agency'],
+];
+$serviceLinks = [];
+$topic = strtolower($blog['slug'] . ' ' . $blog['title']);
+foreach ($serviceRules as $pattern => $link) {
+    if (preg_match('/\b(' . $pattern . ')/', str_replace('_', ' ', $topic))) {
+        $serviceLinks[] = $link;
+    }
+}
+$serviceLinks = array_slice($serviceLinks ?: [['/service', 'Digital marketing services']], 0, 2);
 
 include __DIR__ . '/app/views/blog.php';

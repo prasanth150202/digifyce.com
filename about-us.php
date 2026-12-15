@@ -380,7 +380,7 @@ include __DIR__ . '/app/views/header.php';
 						<?= htmlspecialchars($ab_hero['btn1_label'] ?? 'Know More') ?>
 						<span class="ml-2 group-hover:translate-x-1 transition-transform">→</span>
 					</a>
-					<a href="<?= htmlspecialchars($ab_hero['btn2_url'] ?? 'leadform.php') ?>"
+					<a href="<?= htmlspecialchars($ab_hero['btn2_url'] ?? 'leadform') ?>"
 						class="inline-flex items-center justify-center px-8 py-4 border-2 border-white/20 text-white font-bold uppercase tracking-[0.2em] text-sm rounded-lg hover:border-white/60 transition-colors">
 						<?= htmlspecialchars($ab_hero['btn2_label'] ?? 'Connect Today') ?>
 					</a>
@@ -615,7 +615,7 @@ include __DIR__ . '/app/views/header.php';
 		<!-- CTA Button -->
 		<div class="flex justify-center mt-12 md:mt-16" id="wcd-cta-container"
 			style="opacity:0;transform:translateY(25px);">
-			<a href="<?= htmlspecialchars($ab_sh['why_brands']['btn_url'] ?? 'leadform.php') ?>"
+			<a href="<?= htmlspecialchars($ab_sh['why_brands']['btn_url'] ?? 'leadform') ?>"
 				class="inline-flex items-center justify-center px-8 py-4 bg-[var(--electric-blue)] text-white font-bold uppercase tracking-[0.2em] text-sm rounded-lg hover:shadow-lg hover:shadow-blue-600/50 transition-all group">
 				<?= htmlspecialchars($ab_sh['why_brands']['btn_label'] ?? 'Work With Us Today') ?>
 				<span class="ml-2 group-hover:translate-x-1 transition-transform">→</span>
@@ -924,7 +924,7 @@ include __DIR__ . '/app/views/header.php';
 				<?= nl2br(htmlspecialchars($ab_cta['description'] ?? "Growth does not happen by chance, it happens through the right strategy, strong execution, and consistent improvement.\n\nAt Digifyce, we help brands move forward with confidence by creating systems that support visibility, trust, conversions, and long-term success.\n\nWhether you are starting your journey or scaling to the next level, we are here to help you grow.")) ?>
 			</p>
 			<div class="mt-8 sm:mt-10">
-				<a href="<?= htmlspecialchars($ab_cta['btn_url'] ?? 'leadform.php') ?>"
+				<a href="<?= htmlspecialchars($ab_cta['btn_url'] ?? 'leadform') ?>"
 					class="inline-flex items-center justify-center gap-3 px-8 sm:px-12 py-4 sm:py-5 bg-[var(--electric-blue)] text-white font-bold uppercase tracking-[0.25em] text-xs sm:text-sm rounded-sm hover:opacity-90 transition-all">
 					<?= htmlspecialchars($ab_cta['btn_label'] ?? 'Connect with Digifyce Today') ?>
 					<span class="material-symbols-outlined text-base">arrow_forward</span>
