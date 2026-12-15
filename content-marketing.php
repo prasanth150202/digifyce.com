@@ -1027,6 +1027,22 @@ include __DIR__ . '/app/views/header.php';
     </div>
 </section>
 
+<!-- Published guides -->
+<section class="py-20 border-t border-white/5">
+    <div class="max-w-[900px] mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 class="text-3xl md:text-4xl font-black tracking-tighter text-center mb-4">Guides we have written</h2>
+        <p class="text-white/60 text-lg text-center mb-10">The same kind of content we write for clients: practical, specific and built to be found in search. Read a few to judge the quality.</p>
+        <ul style="list-style:disc; padding-left:1.25rem; line-height:2;" class="text-white/70 text-lg">
+            <li><a href="/blog/shopify-development-cost-india" class="text-[var(--electric-blue)] underline">Shopify Store Development Cost in India 2026: Price Guide</a></li>
+            <li><a href="/blog/shopify-migration-checklist" class="text-[var(--electric-blue)] underline">How to Migrate to Shopify: 12-Step Checklist</a></li>
+            <li><a href="/blog/break-even-roas-d2c-brands" class="text-[var(--electric-blue)] underline">Break-Even ROAS for D2C Brands: Formula and Example</a></li>
+            <li><a href="/blog/d2c-branding-strategies" class="text-[var(--electric-blue)] underline">D2C Branding Strategies for Modern Brands in 2026</a></li>
+            <li><a href="/blog/shopify-seo-checklist-for-d2c-brands" class="text-[var(--electric-blue)] underline">Shopify SEO Checklist for D2C Brands in India</a></li>
+        </ul>
+        <p class="text-white/60 text-lg mt-8 text-center"><a href="/blog_list" class="text-[var(--electric-blue)] underline">See all our articles</a></p>
+    </div>
+</section>
+
 <!-- FAQ -->
 <section class="py-20 border-t border-white/5">
     <div class="max-w-[900px] mx-auto px-4 sm:px-6 lg:px-8">
