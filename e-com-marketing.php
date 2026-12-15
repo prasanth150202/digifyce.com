@@ -663,8 +663,9 @@ include __DIR__ . '/app/views/header.php';
 
 <section style="padding:4rem 1.5rem; text-align:center; background:#05070a; color:#fff; position:relative; z-index:30;">
   <div style="max-width:48rem; margin:0 auto;">
-    <h2 style="font-size:clamp(1.5rem,3vw,2.25rem); font-weight:800; line-height:1.2; margin:0 0 1.25rem; color:#fff;">Which platform should I choose for an e-commerce website?</h2>
-    <p style="font-size:1.05rem; line-height:1.7; margin:0; color:rgba(255,255,255,.75);">Shopify suits brands that want to launch quickly and run the store easily. WooCommerce gives more control if you already work with WordPress. A custom build fits businesses that need unusual features or complex integrations. The right choice depends on your products, budget, team and plans for growth.</p>
+    <h2 style="font-size:clamp(1.5rem,3vw,2.25rem); font-weight:800; line-height:1.2; margin:0 0 1.25rem; color:#fff;">What is e-commerce marketing?</h2>
+    <p style="font-size:1.05rem; line-height:1.7; margin:0 0 1rem; color:rgba(255,255,255,.75);">E-commerce marketing is everything that brings buyers to an online store and turns them into orders: ads and retargeting, conversion rate work on product and checkout pages, abandoned cart recovery, and tracking what each order really earns. It is judged by sales and profit per order, not by traffic alone.</p>
+    <p style="font-size:1.05rem; line-height:1.7; margin:0; color:rgba(255,255,255,.75);">Which platform should you build on? Shopify suits brands that want to launch quickly and run the store easily, WooCommerce gives more control if you already use WordPress, and a custom build fits unusual features or complex integrations. See our <a href="<?= htmlspecialchars($appUrl ?? '') ?>/shopify-development" style="color:#60a5fa; text-decoration:underline;">Shopify development</a> and <a href="<?= htmlspecialchars($appUrl ?? '') ?>/performance-marketing-service" style="color:#60a5fa; text-decoration:underline;">performance marketing</a> services.</p>
   </div>
 </section>
 
