@@ -17,6 +17,7 @@ Company: Digifyce Global Pvt Ltd. Website: https://digifyce.com/
 
 ## Guides
 - [Break-even ROAS](https://digifyce.com/blog/break-even-roas-d2c-brands): Formula with a worked rupee example.
+- [COD and RTO maths](https://digifyce.com/blog/cod-rto-cost-d2c): What a cash-on-delivery order earns after returns.
 - [CAC and payback](https://digifyce.com/blog/cac-payback-d2c-brands): How much a D2C brand can pay for a customer.
 - [Why Meta ads CAC goes up](https://digifyce.com/blog/why-did-your-cac-go-up): How to find the cause.
 - [Meta Ads, GA4 and Shopify numbers](https://digifyce.com/blog/meta-ads-ga4-shopify-sales-numbers): Why sales figures differ.
