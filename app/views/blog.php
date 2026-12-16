@@ -402,6 +402,8 @@ include __DIR__ . '/header.php';
                 <?php endforeach; ?>
             </p>
 
+            <?php include __DIR__ . '/blog-cta.php'; ?>
+
             <div class="mt-24 pt-12 border-t border-white/10 flex items-center justify-between flex-wrap gap-4">
                 <div class="flex gap-4">
                     <span class="text-slate-500 text-xs font-bold uppercase tracking-widest">Filed under:</span>
